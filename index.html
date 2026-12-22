@@ -188,9 +188,11 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .q-list p { margin: 0; max-width: 34em; }
 @media (hover: hover) { .q-list li:hover h3 { color: var(--accent); transform: translateX(14px); font-style: italic; } }
 
-.plan-h { margin-top: 120px; }
+.four { padding-block: 120px; background: var(--bg-alt); }
+.between { padding-block: 110px; }
+.between .closing { margin-top: 0; }
 .gantt, .years { list-style: none; margin: 0; padding: 0; }
-.gantt { margin-top: 56px; padding-block: 26px; display: grid; gap: 12px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 25%); }
+.gantt { margin-top: 56px; padding-block: 26px; display: grid; gap: 12px; background: repeating-linear-gradient(90deg, #dcd6d1 0 1px, transparent 1px 25%); }
 .gantt li { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .gantt span { grid-column: var(--a) / var(--b); position: relative; display: flex; align-items: center; min-height: 52px; padding: 8px 44px 8px 22px; border-radius: 28px; background: #ecd3cf; color: var(--ink); font-size: 16px; line-height: 1.25; transform-origin: 0 50%; }
 .gantt span::after { content: ""; position: absolute; right: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
@@ -202,7 +204,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .years h3 { font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1.1; }
 .years small { display: block; margin-bottom: 4px; font: 400 15px/1.4 var(--sans); color: var(--accent); }
 .years p { margin: 10px 0 0; }
-.plan-note { margin: 40px 0 0; font-size: 15px; color: var(--muted); }
+.plan-note { margin: 40px 0 0; font-size: 15px; color: #69635f; }
 @media (prefers-reduced-motion: no-preference) {
   .gantt span { transition: clip-path 1s cubic-bezier(.3,.1,.1,1) calc(var(--a) * 90ms); clip-path: inset(0 0 0 0); }
   .gantt.pre span { clip-path: inset(0 100% 0 0); }
@@ -305,7 +307,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .hero-cta { margin-top: 20px; }
   .btn { padding-inline: 22px; }
   .contact-grid, .why-copy { grid-template-columns: 1fr; }
-  .plan-h { margin-top: 80px; }
+  .four, .between { padding-block: 80px; }
   .gantt { margin-top: 36px; gap: 14px; padding-block: 18px; }
   .gantt span { min-height: 44px; padding: 7px 28px 7px 14px; font-size: 13px; line-height: 1.2; border-radius: 18px; }
   .gantt span::after { right: 11px; width: 9px; height: 9px; }
@@ -482,7 +484,10 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     <li><h3>What should the AI show them?</h3><p>Evidence and doubt, presented so that clinicians can question a result instead of simply accepting it.</p></li>
     <li><h3>When is the team better than either one alone?</h3><p>Measuring whether clinician and AI together make better decisions, not just whether the model is accurate.</p></li>
   </ul>
-  <h2 class="mid plan-h" id="four-years">My four-year plan</h2>
+</section>
+
+<section class="four band" aria-labelledby="four-years">
+  <h2 class="mid" id="four-years">My four-year plan</h2>
   <p class="sub">Theory first, then methods, then evidence with clinicians. Each bar is one project, and each ends in a paper.</p>
   <ul class="gantt" aria-label="Five projects over four years">
     <li class="" style="--a:1;--b:4"><span>Rules for one alert: let go, ask or call</span></li>
@@ -498,6 +503,9 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     <li><h3><small>Year 4</small> High blood pressure</h3><p>Bring everything together where change is slow, symptoms are rare and early detection matters most. Then write the thesis.</p></li>
   </ol>
   <p class="plan-note">It is a plan, so it will change. The clinic study depends most on finding the right hospital partner early.</p>
+</section>
+
+<section class="between band">
   <p class="closing rise">A clinician agreeing with an AI is not proof the AI was right, and an accurate model is not proof it helps. Both need to be tested with the people who use it.</p>
 </section>
 
