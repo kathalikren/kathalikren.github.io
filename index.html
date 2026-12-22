@@ -636,18 +636,18 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
       'float beat(float t){t=fract(t);return exp(-9.*t)+.55*exp(-9.*fract(t-.26))*step(.26,t);}',
       // pulse trace on the glass, s = position within one beat
       'float g(float s,float c,float w){s=(s-c)/w;return exp(-s*s);}',
-      'float trace(float x){float s=fract(x*2.7+T*.9);return .010*g(s,.20,.035)-.016*g(s,.355,.014)+.100*g(s,.40,.017)-.034*g(s,.445,.016)+.020*g(s,.64,.055);}',
-      'void main(){vec2 u=gl_FragCoord.xy/S;float m=mix(S.y,min(S.x*1.32,S.y*.64),N);',
-      'vec2 c=mix(vec2(.815,.60),vec2(.66,.755),N);vec2 p=(gl_FragCoord.xy-c*S)/m+M*vec2(-.010,-.010);',
+      'float trace(float x){float s=fract(x*2.7+T*.32);return .010*g(s,.20,.035)-.016*g(s,.355,.014)+.100*g(s,.40,.017)-.034*g(s,.445,.016)+.020*g(s,.64,.055);}',
+      'void main(){vec2 u=gl_FragCoord.xy/S;float m=mix(S.y*.72,min(S.x*1.02,S.y*.50),N);',
+      'vec2 c=mix(vec2(.825,.63),vec2(.70,.755),N);vec2 p=(gl_FragCoord.xy-c*S)/m+M*vec2(-.010,-.010);',
       'float an=.36;p=mat2(cos(an),-sin(an),sin(an),cos(an))*p;',
-      'float h=beat(T*.9);',
+      'float h=beat(T*.32+.6);',
       'vec3 col=vec3(.969,.949,.941);',
       // slow currents, far in the background
       'vec2 q=p*2.2;for(float i=1.;i<4.;i++){q.x+=.5/i*cos(i*1.9*q.y+T*.16+i);q.y+=.5/i*cos(i*1.6*q.x-T*.13+i*2.);}',
       'float far=length(p);col=mix(col,vec3(.918,.780,.760),smoothstep(.45,1.,.5+.5*sin(q.x*2.+q.y))*smoothstep(1.05,.15,far)*.75);',
       // heartbeat waves leaving the case
       'float d=far-.245;',
-      'float wv=0.;for(float i=0.;i<3.;i++){float f=fract(T*.225+i/3.);wv+=(1.-smoothstep(0.,.034+.03*f,abs(d-f*.48)))*(1.-f)*(1.-f)*smoothstep(0.,.10,f);}',
+      'float wv=0.;for(float i=0.;i<3.;i++){float f=fract(T*.11+i/3.);wv+=(1.-smoothstep(0.,.034+.03*f,abs(d-f*.48)))*(1.-f)*(1.-f)*smoothstep(0.,.10,f);}',
       'col=mix(col,vec3(.745,.40,.41),wv*.42);',
       // shadow and strap, slightly out of focus
       'col=mix(col,vec3(.60,.33,.33),(1.-smoothstep(-.03,.19,length(p-vec2(.02,-.035))-.23))*.42);',
@@ -660,7 +660,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
       'float gs=1.-smoothstep(-.010,.010,d+.024);vec3 gc=mix(vec3(.260,.080,.110),vec3(.42,.135,.17),smoothstep(.34,0.,length(p-vec2(-.05,.08))));',
       'gc+=vec3(.16,.055,.06)*h*smoothstep(.24,0.,far);',
       // the trace stays level although the watch is tilted
-      'vec2 k=mat2(cos(an),sin(an),-sin(an),cos(an))*p;float td=1.;if(far<.24){float o=T*.9,x0=(floor((k.x*2.7+o)/.0108)*.0108-o)/2.7-.052;vec2 A=vec2(x0,trace(x0)),P=k+vec2(0.,.012);for(float i=1.;i<27.;i++){vec2 B;B.x=x0+i*.004;B.y=trace(B.x);vec2 ab=B-A,ap=P-A;td=min(td,length(ap-ab*clamp(dot(ap,ab)/dot(ab,ab),0.,1.)));A=B;}}',
+      'vec2 k=mat2(cos(an),sin(an),-sin(an),cos(an))*p;float td=1.;if(far<.24){float o=T*.32,x0=(floor((k.x*2.7+o)/.0108)*.0108-o)/2.7-.052;vec2 A=vec2(x0,trace(x0)),P=k+vec2(0.,.012);for(float i=1.;i<27.;i++){vec2 B;B.x=x0+i*.004;B.y=trace(B.x);vec2 ab=B-A,ap=P-A;td=min(td,length(ap-ab*clamp(dot(ap,ab)/dot(ab,ab),0.,1.)));A=B;}}',
       'float in1=smoothstep(.205,.13,abs(k.x));gc+=vec3(.55,.26,.25)*exp(-td*38.)*.45*in1;gc=mix(gc,vec3(1.,.89,.87),(1.-smoothstep(.0035,.0085,td))*in1);',
       // one thin ring that fades towards its start
       'float a=fract(atan(k.x,k.y)/6.2832+1.),v=.74+.02*sin(T*.3);float rg=1.-smoothstep(.0035,.0085,abs(far-.200));gc=mix(gc,vec3(.95,.70,.68),rg*(a<v?.12+.88*a/v:.12));',
