@@ -66,16 +66,16 @@ h1, h2, h3, h4 { text-wrap: balance; margin: 0; color: var(--ink); }
 .nav ul .nav-cv a { padding: 7px 20px; border-radius: 30px; background: var(--ink); color: #fff; }
 .nav ul .nav-cv a:hover { background: var(--accent); text-decoration: none; }
 
-/* The film: one pinned canvas, from a single line to a year of heartbeats */
+/* The film: one pinned canvas, from three visits to a whole year */
 .film { position: relative; }
 .stage-film { padding: 90px var(--gut) 60px; }
 .stage-film canvas { display: none; }
 .film-anchor { position: absolute; top: 0; }
-.js .film { height: calc(100vh + 5.05 * var(--u)); }
+.js .film { height: calc(100vh + 2.8 * var(--u)); }
 .js .stage-film { position: sticky; top: 0; height: 100vh; overflow: hidden; padding: 0; }
-@supports (height: 1svh) { .js .film { height: calc(100svh + 5.05 * var(--u)); } .js .stage-film { height: 100svh; } }
+@supports (height: 1svh) { .js .film { height: calc(100svh + 2.8 * var(--u)); } .js .stage-film { height: 100svh; } }
 .js .stage-film canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.js .film-anchor { top: calc(0.4 * var(--u)); }
+.js .film-anchor { top: calc(0.12 * var(--u)); }
 .js .beat { position: absolute; left: var(--gut); right: var(--gut); z-index: 2; }
 .js .beat { opacity: 0; visibility: hidden; }
 .hero { position: relative; margin: 8px; height: calc(100vh - 16px); min-height: 600px; border-radius: 28px; overflow: hidden; display: flex; align-items: flex-end; background: linear-gradient(100deg, #f7f2f0 45%, #e3b9b4 75%, #83343d); }
@@ -93,10 +93,6 @@ h1, h2, h3, h4 { text-wrap: balance; margin: 0; color: var(--ink); }
   .hero-in > * + * { animation-delay: .1s; }
 }
 @keyframes rise-in { from { transform: translateY(28px); opacity: 0; } }
-.beat blockquote { margin: 0; font-family: var(--serif); font-size: clamp(36px, 6vw, 88px); line-height: 1; letter-spacing: -0.015em; color: var(--ink); max-width: 13em; text-wrap: balance; }
-.beat cite { display: block; margin-top: 24px; font-style: normal; font-size: 15px; color: var(--muted); }
-.beat .big { margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.4vw, 62px); line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); max-width: 17em; text-wrap: balance; }
-.beat .big b { font-weight: inherit; font-style: italic; color: var(--accent); }
 .js .beat.up { top: 15%; }
 .js .beat.cap { top: calc(15% + clamp(100px, 15vw, 196px)); }
 .cap h3 { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.2; }
@@ -376,21 +372,12 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   </div>
 </header>
 
-<!-- The film: one line → many wrists → three visits → a whole year.
-     data-in / data-out are scroll positions in units of --u. -->
+<!-- The film: three visits, a whole year, and what reaches the clinic.
+     data-in / data-out are scroll positions in units of --u; the section starts at 3.2. -->
 <section class="film" aria-label="The gap between visits">
   <span class="film-anchor" id="vision"></span>
   <div class="stage-film">
     <canvas aria-hidden="true"></canvas>
-
-    <div class="beat up" data-in="0.95" data-out="1.75">
-      <blockquote>“The future is already here. It's just not very evenly distributed.”</blockquote>
-      <cite>William Gibson</cite>
-    </div>
-
-    <div class="beat up" data-in="2" data-out="2.85">
-      <p class="big">As a statistician, I take that literally. In medicine, <b>the future is already strapped to millions of wrists.</b> Almost none of it reaches the clinician making the decision.</p>
-    </div>
 
     <div class="beat up" data-in="3.05" data-out="7">
       <h2 class="headline">Medicine sees you in moments. <em>Your body lives in between.</em></h2>
@@ -661,25 +648,15 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     var cv = stage.querySelector('canvas'), c = cv.getContext('2d');
     var beats = [].map.call(stage.querySelectorAll('.beat'), function (n) { return { n: n, a: +n.dataset.in, b: +n.dataset.out, o: -1 }; });
 
-    var ROWS = 96;
-    var HERO = 52; // the row we follow as one patient's year
-
-    // A year of resting heart rate per row
-    var DAYS = 365, years = [];
-    for (var i = 0; i < ROWS; i++) {
-      var r = rng(i === HERO ? 7 : 7919 * (i + 11) * (i + 3) % 2147483647), v = 58, a = new Float32Array(DAYS);
-      if (i !== HERO) for (var w = 0; w < 20; w++) r();
-      var b1 = 30 + r() * 300, b2 = 30 + r() * 300;
-      if (i === HERO) { b1 = 145; b2 = 284; }
-      for (var d = 0; d < DAYS; d++) {
-        v += (58 - v) * 0.15 + (r() - 0.5) * 2.4;
-        if (Math.abs(d - b1) < 5) v += 0.95;
-        if (Math.abs(d - b2) < 4) v += 0.8;
-        a[d] = v;
-      }
-      years.push(a);
+    // One patient's year of resting heart rate
+    var DAYS = 365, year = new Float32Array(DAYS), r = rng(7), v = 58; r(); r();
+    for (var i = 0; i < DAYS; i++) {
+      v += (58 - v) * 0.15 + (r() - 0.5) * 2.4;
+      if (Math.abs(i - 145) < 5) v += 0.95;
+      if (Math.abs(i - 284) < 4) v += 0.8;
+      year[i] = v;
     }
-    var year = years[HERO], VISITS = [[40, 'GP'], [200, 'Check-up'], [330, 'Clinic']];
+    var VISITS = [[40, 'GP'], [200, 'Check-up'], [330, 'Clinic']];
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     function date(d) { var m = 0; while (d >= MLEN[m]) d -= MLEN[m++]; return (d + 1) + ' ' + MONTHS[m]; }
 
@@ -688,16 +665,15 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
       W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       narrow = W <= 760; gut = Math.max(20, (W - 1240) / 2);
-      U = (film.offsetHeight - H) / 5.05;
+      U = (film.offsetHeight - H) / 2.8;
       lastKey = '';
     }
 
-    function traceAt(arr, u) { u = Math.abs(u); if (u > 1) u = 2 - u; u = clamp(u, 0, 1) * (DAYS - 1); // mirrored past the ends
-      var k = Math.floor(u), f = u - k; return k >= DAYS - 1 ? arr[DAYS - 1] : arr[k] + (arr[k + 1] - arr[k]) * f; }
+    function traceAt(arr, u) { u = clamp(u, 0, 1) * (DAYS - 1); var k = Math.floor(u), f = u - k; return k >= DAYS - 1 ? arr[DAYS - 1] : arr[k] + (arr[k + 1] - arr[k]) * f; }
 
     function draw() {
-      // p runs from 0.95 to 6; enter is how far the section has scrolled into view
-      var top = film.getBoundingClientRect().top, p = 0.95 + clamp(-top / U, 0, 5.05), enter = reduced ? 1 : ss(0.75, 0, top / H);
+      // p runs from 3.2 to 6
+      var p = 3.2 + clamp(-film.getBoundingClientRect().top / U, 0, 2.8);
 
       beats.forEach(function (b) {
         var o = ss(b.a - 0.14, b.a, p) * (1 - ss(b.b, b.b + 0.14, p));
@@ -706,37 +682,22 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
         b.n.style.transform = reduced ? '' : 'translateY(' + ((p < b.a ? 1 : -1) * (1 - o) * 26).toFixed(1) + 'px)';
       });
 
-      var key = p.toFixed(4) + '_' + enter.toFixed(3);
+      var key = p.toFixed(4);
       if (key === lastKey) return; lastKey = key;
 
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = 'round';
 
-      var fan = ss(1.75, 2.15, p) * (1 - ss(2.8, 3.1, p));
       var axisY = narrow ? H * 0.70 : H * 0.72;
-      var amp = mix(narrow ? 5.5 : 8, narrow ? 8 : 12, ss(1, 1.4, p) - fan * 0.8) * H / 900;   // px per bpm
+      var amp = (narrow ? 8 : 12) * H / 900;   // px per bpm
       var x0 = gut, x1 = W - gut;
-
-      /* one line, then many wrists, then one again */
-      if (p < 3.15) {
-        c.save(); c.beginPath(); c.rect(0, 0, W * enter, H); c.clip();
-        for (var pass = 0; pass < 2; pass++) for (var i = 0; i < ROWS; i++) {
-          var isH = i === HERO; if (isH !== (pass === 1)) continue;
-          var alpha = isH ? 1 - ss(2.95, 3.12, p) : fan * 0.34; if (alpha < 0.01) continue;
-          var y = isH ? axisY : mix(axisY, mix(H * 0.5, H * 1.02, i / (ROWS - 1)), fan), a = amp * (isH ? 1 : 0.42);
-          c.globalAlpha = alpha; c.strokeStyle = isH ? '#83343d' : '#241f1d'; c.lineWidth = isH ? 2 : 0.8; c.beginPath();
-          for (var x = 0; x <= W + 3; x += 3) c[x ? 'lineTo' : 'moveTo'](x, y - (traceAt(years[i], (x - x0) / (x1 - x0)) - 58) * a);
-          c.stroke();
-        }
-        c.restore();
-      }
 
       /* the year */
       if (p > 2.9) {
-        var yearA = ss(2.95, 3.15, p), draws = ss(3.85, 4.8, p), drop = ss(5.0, 5.45, p);
+        var yearA = 1, draws = ss(3.85, 4.8, p), drop = ss(5.0, 5.45, p);
         var sx = function (d) { return x0 + d / 364 * (x1 - x0); }, sy = function (v) { return axisY - (v - 58) * amp; };
         var base = axisY + 84 * H / 900;
         c.font = (narrow ? 12 : 13) + 'px Arimo, Arial, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center';
-        var acc = 0;
+        var acc = 0, i, d;
         for (i = 0; i < 12; i++) { if (!narrow || i % 3 === 0) { c.globalAlpha = yearA; c.fillStyle = '#746e6a'; c.textAlign = 'left'; c.fillText(MONTHS[i], sx(acc), base + 24); } acc += MLEN[i]; }
         // every day is a tick; only visits reach the clinician
         c.lineWidth = 1;
@@ -754,7 +715,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
           }
         }
         VISITS.forEach(function (vd, k) {
-          var a = ss(3.05 + k * 0.12, 3.25 + k * 0.12, p), X = sx(vd[0]), Y = sy(year[vd[0]]);
+          var a = 1, X = sx(vd[0]), Y = sy(year[vd[0]]);
           c.globalAlpha = a; c.strokeStyle = '#241f1d'; c.lineWidth = 1.4;
           c.beginPath(); c.moveTo(X, Y); c.lineTo(X, mix(Y, base + 8, drop)); c.stroke();
           c.fillStyle = '#fff'; c.beginPath(); c.arc(X, Y, 11 * a, 0, 7); c.fill();
