@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Katharina Alicia Krenzer</title>
-<meta name="description" content="Katharina Alicia Krenzer – M.Sc. Statistics at ETH Zürich. Clinical AI that knows when to ask: mixed-initiative systems where a model and a clinician share the decision.">
+<meta name="description" content="Katharina Alicia Krenzer – M.Sc. Statistics at ETH Zürich. AI that keeps watch between clinic visits, asks the patient when it is unsure, and brings in a clinician when it counts.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://katharinakrenzer.com/">
 <meta property="og:title" content="Katharina Alicia Krenzer">
-<meta property="og:description" content="Clinical AI that knows when to ask. M.Sc. Statistics, ETH Zürich.">
+<meta property="og:description" content="AI that keeps watch between clinic visits, asks the patient when it is unsure, and brings in a clinician when it counts.">
 <meta property="og:image" content="https://katharinakrenzer.com/portrait.jpg">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>document.documentElement.className = 'js';</script>
@@ -111,6 +111,13 @@ h1, h2, h3, h4 { text-wrap: balance; margin: 0; color: var(--ink); }
 .cap h3 { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.2; }
 .cap p { margin: 6px 0 0; max-width: 34em; }
 
+/* Why */
+.why { padding-block: 130px; }
+.why svg { display: block; width: 100%; height: auto; margin: 64px 0 40px; }
+.why-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; }
+.why-copy p { margin: 0; font-size: 18px; max-width: 32em; }
+.why .ref { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
+
 /* Numbers */
 .stats { padding-block: 130px; background: var(--bg-alt); }
 .stat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; margin-top: 80px; }
@@ -146,14 +153,14 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 [data-from].on { opacity: 1; }
 .chart path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.3,.1,.2,1), opacity .2s; }
 .chart path[pathLength].on { stroke-dashoffset: 0; }
-.bubble { position: absolute; max-width: 66%; font-size: 14.5px; line-height: 1.5; padding: 13px 18px; transform: translateY(14px); }
-.bubble.on { transform: none; }
-.bubble.ai { left: 28px; bottom: 104px; background: #fff; color: var(--ink); }
-.bubble.pt { right: 28px; bottom: 26px; background: var(--accent); color: #fff; transition-delay: .35s; }
-.bubble.doc { left: 28px; top: 66px; max-width: 46%; background: var(--ink); color: #fff; }
+.talk { display: grid; margin-top: 16px; min-height: 164px; }
+.bubble { grid-column: 1; max-width: 78%; font-size: 14.5px; line-height: 1.5; padding: 12px 18px; transform: translateY(14px); visibility: hidden; }
+.bubble.on { transform: none; visibility: visible; }
+.bubble.ai { grid-row: 1; justify-self: start; align-self: start; background: #fff; color: var(--ink); }
+.bubble.pt, .bubble.doc { grid-row: 2; justify-self: end; align-self: end; margin-top: 10px; color: #fff; transition-delay: .35s; }
+.bubble.pt { background: var(--accent); }
+.bubble.doc { background: var(--ink); }
 .bubble small { display: block; font-size: 12px; opacity: .72; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
-.legend i { display: inline-block; width: 16px; height: 2px; margin-right: 8px; vertical-align: 4px; }
 
 /* Try it: the threshold */
 .try { background: var(--deep); color: #dcc6c2; padding-block: 130px; }
@@ -175,6 +182,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .try input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -13px; border-radius: 50%; background: #fff; border: 8px solid var(--rose); }
 .try input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 8px solid var(--rose); }
 .try input[type=range]:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.try input + label { margin-top: 14px; }
 .try .verdict { margin: 14px 0 0; min-height: 5.25em; max-width: 38em; }
 .try-score { display: flex; align-items: flex-end; gap: 20px; }
 .try-score .n { font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; font-size: clamp(96px, 11vw, 160px); line-height: 0.75; letter-spacing: -0.03em; color: #fff; min-width: 1.05em; }
@@ -188,6 +196,14 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .q-list h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.01em; transition: color .35s, transform .5s cubic-bezier(.2,.7,.2,1); }
 .q-list p { margin: 0; max-width: 34em; }
 @media (hover: hover) { .q-list li:hover h3 { color: var(--accent); transform: translateX(14px); font-style: italic; } }
+
+.plan-h { margin-top: 120px; }
+.plan { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.plan li { position: relative; padding: 34px 32px 0 0; border-top: 2px solid var(--accent); }
+.plan li::before { content: ""; position: absolute; left: 0; top: -8px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+.plan li:last-child::before { width: 22px; height: 22px; top: -12px; }
+.plan h3 { font-family: var(--serif); font-size: 29px; font-weight: 600; line-height: 1.1; }
+.plan p { margin: 10px 0 0; }
 
 /* Three abilities */
 .abilities { padding-block: 130px; background: var(--bg-alt); }
@@ -267,6 +283,8 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .well-grid { grid-template-columns: 1fr 1fr; }
   .well-grid .copy { grid-column: 1 / -1; padding: 0; }
   .ab-grid { gap: 36px; }
+  .plan h3 { font-size: 25px; }
+  .plan li { padding-right: 20px; }
   .story { gap: 36px; }
   .facts { flex-direction: column; gap: 8px; }
   .facts div { display: flex; gap: 10px; }
@@ -285,12 +303,17 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .hero-cta .btn { font-size: 13px; letter-spacing: 0.04em; gap: 10px; }
   .hero-cta .btn.arrow { padding-inline: 18px; }
   .facts { margin-top: 28px; }
-  .contact-grid { grid-template-columns: 1fr; }
+  .contact-grid, .why-copy { grid-template-columns: 1fr; }
+  .plan-h { margin-top: 80px; }
+  .plan { grid-template-columns: 1fr; margin-left: 7px; }
+  .plan li { padding: 0 0 40px 28px; border-top: 0; border-left: 2px solid var(--accent); }
+  .plan li::before, .plan li:last-child::before { left: -8px; top: 6px; width: 14px; height: 14px; }
+  .plan li:last-child { border-color: transparent; padding-bottom: 0; }
   .cap h3 { font-size: 24px; }
   .js .beat.up { top: 96px; }
   .js .beat.cap { top: 236px; }
   .cap p { line-height: 1.55; font-size: 15px; }
-  .stats, .scene, .try, .qs, .abilities, .work, .people { padding-block: 88px; }
+  .why, .stats, .scene, .try, .qs, .abilities, .work, .people { padding-block: 88px; }
   .scene { padding-bottom: 0; }
   .wellbeing { padding-bottom: 88px; }
   .stat-grid, .try-ctl, .ab-grid, .pub-grid, .people-grid { grid-template-columns: 1fr; gap: 56px; }
@@ -304,13 +327,9 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .stage { order: -1; top: 60px; height: auto; z-index: 2; padding-block: 8px; background: var(--bg); }
   .panel { padding: 16px; }
   .panel-top b { font-size: 21px; }
-  .bubble { font-size: 13px; max-width: 80%; padding: 9px 13px; line-height: 1.4; }
-  .bubble.ai { left: 12px; bottom: 78px; }
-  .bubble.pt { right: 12px; bottom: 12px; }
-  .bubble.doc { left: 12px; top: 46px; max-width: 62%; }
-  .panel:has(.bubble.on) .legend { opacity: 0; }
+  .bubble { font-size: 13px; max-width: 90%; padding: 9px 13px; line-height: 1.4; }
+  .talk { margin-top: 10px; min-height: 150px; }
   .step { min-height: 60vh; }
-  .chart text { font-size: 15px; }
   .well-grid { gap: 14px; }
   .well-grid .copy { margin-bottom: 24px; }
   .well-grid figure:last-child { margin-top: 56px; }
@@ -326,6 +345,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     <ul>
       <li><a href="#vision">Vision</a></li>
       <li><a href="#approach">Approach</a></li>
+      <li><a href="#plan">Plan</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#people">Beyond</a></li>
       <li><a href="#wellbeing">Wellbeing</a></li>
@@ -340,7 +360,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 <header class="hero band">
     <div class="hero-copy">
       <h1><span><i>Katharina Alicia</i></span> <span><i><em>Krenzer</em></i></span></h1>
-      <p class="sub">Building AI that leaves clinicians and patients empowered, not intimidated. AI now moves faster than we can absorb, and in medicine that speed must earn trust. I want systems where humans and AI improve together, so that empathy and compassion stay at the heart of care, however capable AI becomes.</p>
+      <p class="sub">I want far fewer people to live with high blood pressure they don't know about. I work towards AI that keeps watch between clinic visits, asks the patient when it is unsure, and brings in a clinician when it counts, so that empathy and compassion stay at the heart of care, however capable AI becomes.</p>
       <div class="hero-cta"><a class="btn arrow" href="Katharina_Alicia_Krenzer_CV.pdf" target="_blank" rel="noopener">View CV</a><a class="btn ghost" href="#approach">See my approach</a></div>
       <dl class="facts">
         <div><dt>Studying</dt><dd>M.Sc. Statistics, ETH</dd></div>
@@ -377,8 +397,19 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   </div>
 </section>
 
+<section class="why band" aria-labelledby="why-h">
+  <h2 class="headline" id="why-h">600 million people have high blood pressure <em>and don't know it.</em></h2>
+  <svg id="who" role="img" aria-label="100 dots for all adults with high blood pressure, 44 of them open: they do not know"></svg>
+  <div class="why-copy">
+    <p>That is 44 of every 100 adults who have it. High blood pressure usually has no symptoms, so a snapshot in the clinic can miss it for years.</p>
+    <p><b>I want to find it earlier,</b> with AI agents that watch continuously and ask the patient for more evidence, instead of waiting for the next visit.</p>
+  </div>
+  <p class="ref">World Health Organization, 2025. Adults aged 30 to 79.</p>
+</section>
+
 <section class="stats band" aria-labelledby="stats-h">
-  <h2 class="headline" id="stats-h">It's not what the model sees. <em>It's how it guides.</em></h2>
+  <h2 class="headline" id="stats-h">But an alert <em>is not an answer.</em></h2>
+  <p class="sub">A watch that flags everyone floods the clinic. And a strong model next to a clinician does not automatically make a strong team.</p>
   <div class="stat-grid">
     <div class="stat">
       <div class="num"><i>11%</i></div>
@@ -399,65 +430,67 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 <section class="scene band" id="approach" aria-labelledby="prop-h">
   <div class="scene-head">
     <h2 class="headline" id="prop-h">AI that knows <em>when to ask.</em></h2>
-    <p class="sub">Whether it is an endoscopy frame, a recovery curve or a wearable signal, the same questions come up: what deserves attention, when to bring in a human, and how to show uncertainty so clinicians can push back. Here is that idea in one example.</p>
+    <p class="sub">I think of the AI as a colleague who looks at every alert first. It has three choices: let it go, ask the patient for more evidence, or bring in the clinician. Here is one patient.</p>
   </div>
-    <div class="story" data-story="agent">
-      <div class="steps">
-        <div class="step" data-step="0"><div class="card"><span class="k">01 · Baseline</span><h3>Every patient is their own reference.</h3><p>The assistant learns a personal baseline, so a change means "unusual for you", not "unusual for the average person".</p></div></div>
-        <div class="step" data-step="1"><div class="card"><span class="k">02 · Change</span><h3>Resting heart rate rises for six days.</h3><p>It could be an infection. It could be harder training, or poor sleep. A naive system would fire an alert now.</p></div></div>
-        <div class="step" data-step="2"><div class="card"><span class="k">03 · Ask first</span><h3>The assistant asks for context.</h3><p>Instead of alerting, it chooses a follow-up question for the patient. Adaptive questioning should separate real concerns from ordinary life.</p></div></div>
-        <div class="step" data-step="3"><div class="card"><span class="k">04 · Involve</span><h3>The clinician can push back.</h3><p>When review is warranted, the assistant brings the evidence. The clinician can question it, ask for the raw measurements, or dismiss it. Dismissal isn't treated as proof the alert was wrong.</p></div></div>
-      </div>
-      <div class="stage">
-        <div class="panel" data-figure="agent" data-current="0">
-          <div class="panel-top"><b>Last 30 days</b><span>resting heart rate, bpm</span></div>
-          <svg class="chart" viewBox="0 0 520 300" role="img" aria-labelledby="agent-desc">
-            <desc id="agent-desc">Thirty days of resting heart rate around a personal baseline of 58 bpm, rising to about 66 bpm in the final six days.</desc>
-            <g id="agent-axis"></g>
-            <rect id="agent-band" fill="var(--band)"></rect>
-            <path id="agent-base" fill="none" stroke="var(--calm)" stroke-width="2"></path>
-            <rect id="agent-hl" class="fade" data-from="1" fill="var(--flag)" opacity="0.12" rx="6"></rect>
-            <path id="agent-rise" class="fade" data-from="1" fill="none" stroke="var(--heart)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-            <g id="agent-tag" class="fade" data-from="1"></g>
-          </svg>
-          <div class="legend"><span><i style="background:var(--calm)"></i>Personal baseline</span><span><i style="background:var(--heart)"></i>Change</span></div>
-          <div class="bubble ai fade" data-from="2"><small>Assistant</small>Your resting heart rate has been up for six days. Have you felt unwell, trained harder, or slept less?</div>
-          <div class="bubble pt fade" data-from="2"><small>Patient</small>No extra training. I've had a sore throat since Monday.</div>
-          <div class="bubble doc fade" data-from="3"><small>Clinician</small>Show me the nightly values and the sleep data before I decide.</div>
+  <div class="story" data-story="agent">
+    <div class="steps">
+      <div class="step"><div class="card"><h3>Every patient is their own reference.</h3><p>The agent learns a personal baseline, so a change means "unusual for you", not "unusual for the average person". Small wobbles are let go.</p></div></div>
+      <div class="step"><div class="card"><h3>The watch notices a drift.</h3><p>Over a week, the signals start to look like rising blood pressure. It could also be stress, poor sleep or a loose strap. A naive system would fire an alert now.</p></div></div>
+      <div class="step"><div class="card"><h3>Unsure, so it asks the patient.</h3><p>The watch can only hint at blood pressure. A cuff can measure it. The agent asks for the one piece of evidence most likely to settle the question.</p></div></div>
+      <div class="step"><div class="card"><h3>Now it is worth the clinician's time.</h3><p>The clinician gets the readings, the trend and what is still uncertain. They can question it, ask for the raw measurements, or dismiss it. Dismissal isn't treated as proof the alert was wrong.</p></div></div>
+    </div>
+    <div class="stage">
+      <div class="panel" data-figure="agent">
+        <div class="panel-top"><b>One patient, 30 days</b><span>how sure the agent is</span></div>
+        <svg class="chart" id="belief" role="img" aria-label="The agent's certainty over thirty days: low at first, then rising into the ask-the-patient zone, then into the clinician zone after two cuff readings."></svg>
+        <div class="talk">
+          <div class="bubble ai fade" data-from="2" data-to="2"><small>Agent, to the patient</small>Your signals have drifted this week. Could you take a cuff reading tonight and tomorrow morning?</div>
+          <div class="bubble pt fade" data-from="2" data-to="2"><small>Patient</small>148 over 92 last night, 151 over 94 this morning.</div>
+          <div class="bubble ai fade" data-from="3"><small>Agent, to the clinician</small>Two high cuff readings after a week of drift. Two nights of data are missing, so I am less sure when it began.</div>
+          <div class="bubble doc fade" data-from="3"><small>Clinician</small>Show me the nightly values before I decide.</div>
         </div>
       </div>
     </div>
+  </div>
 </section>
 
 <section class="try band" aria-labelledby="try-h">
-  <h2 class="headline" id="try-h">Now you decide <em>when it asks.</em></h2>
-  <p class="sub">Each dot is a patient case. On the far left the model is sure all is well, on the far right it is sure something is wrong, and in the middle it is guessing. Drag to choose how many of its least certain cases it hands to a clinician.</p>
-  <div class="try-fig"><svg id="try-svg" role="img" aria-label="Simulated cases arranged by the model's estimate. Cases handed to the clinician move up into a separate lane."></svg></div>
+  <h2 class="headline" id="try-h">Now run <em>the clinic.</em></h2>
+  <p class="sub">Each dot is one smartwatch alert, placed by how sure the agent is that something is wrong. The clinician's time is limited, and not every patient replies. Change both, and watch the agent move its own rules.</p>
+  <div class="try-fig"><svg id="try-svg" role="img" aria-label="Simulated alerts arranged by the agent's certainty, in three zones: let go, ask the patient, clinician. Alerts that reach the clinician move up."></svg></div>
   <div class="try-ctl">
     <div>
-      <label for="ask"><span>Cases the AI asks about</span><output id="ask-n" for="ask">0 of 240</output></label>
-      <input id="ask" type="range" min="0" max="240" step="4" value="0">
+      <label for="cap"><span>Alerts the clinician has time for</span><output id="cap-n" for="cap"></output></label>
+      <input id="cap" type="range" min="20" max="120" step="10" value="80">
+      <label for="rep"><span>Patients who reply when asked</span><output id="rep-n" for="rep"></output></label>
+      <input id="rep" type="range" min="0" max="90" step="10" value="60">
       <p class="verdict" id="verdict" aria-live="polite"></p>
     </div>
     <div class="try-score"><span class="n" id="miss-n">0</span><p id="miss-t"></p></div>
   </div>
-  <p class="fine">Simulated data, for illustration. The model's confidence is calibrated and the clinician is assumed to be right nine times in ten on every case. Real clinicians and real models are messier, which is why this has to be tested with the people who use it.</p>
+  <p class="fine">Simulated data with example costs, for illustration. The agent's certainty is calibrated, and a patient's own measurement is assumed to catch 88% of real cases and clear 90% of healthy ones.</p>
 </section>
 
-<section class="qs band" id="questions" aria-labelledby="arms-h">
-  <h2 class="headline" id="arms-h">From a good model <em>to better care.</em></h2>
-  <p class="sub">Most clinical AI never makes it into routine practice. These are the questions I want to work on to change that.</p>
+<section class="qs band" id="plan" aria-labelledby="arms-h">
+  <h2 class="headline" id="arms-h">The question for <em>my PhD.</em></h2>
+  <p class="sub">When clinicians have little time and an AI keeps watching, three things decide whether patients are better off.</p>
   <ul class="q-list">
-    <li><h3>When should AI step in?</h3><p>Which findings deserve a clinician's attention, and which only create more alerts.</p></li>
-    <li><h3>How should doubt be shown?</h3><p>Communicating uncertainty so clinicians can question a result instead of simply accepting it.</p></li>
-    <li><h3>Does it fit the workflow?</h3><p>Designing with clinicians from the start, so tools fit how care is actually delivered.</p></li>
-    <li><h3>Is the team better?</h3><p>Measuring whether clinician and AI together make better decisions, not just whether the model is accurate.</p></li>
+    <li><h3>Which cases should reach the clinician?</h3><p>Every alert passed on costs attention. Every alert held back could be a missed diagnosis.</p></li>
+    <li><h3>What should the AI show them?</h3><p>Evidence and doubt, presented so that clinicians can question a result instead of simply accepting it.</p></li>
+    <li><h3>When is the team better than either one alone?</h3><p>Measuring whether clinician and AI together make better decisions, not just whether the model is accurate.</p></li>
   </ul>
+  <h2 class="mid plan-h">How I plan to answer it</h2>
+  <ol class="plan">
+    <li><h3>Find the rules</h3><p>Work out when an agent should let an alert go, ask the patient or call the clinician. I would start with irregular heart rhythm, which smartwatches already detect.</p></li>
+    <li><h3>Fit the person</h3><p>Two clinicians can read the same number differently. Study how an agent should present its evidence to the one who decides.</p></li>
+    <li><h3>Test it in a clinic</h3><p>Take it out of simulation and measure what changes for clinicians and patients in real care.</p></li>
+    <li><h3>Bring it to blood pressure</h3><p>Put everything together where change is slow, symptoms are rare and early detection matters most.</p></li>
+  </ol>
   <p class="closing rise">A clinician agreeing with an AI is not proof the AI was right, and an accurate model is not proof it helps. Both need to be tested with the people who use it.</p>
 </section>
 
 <section class="abilities band" aria-labelledby="ab-h">
-  <h2 class="headline" id="ab-h">Three abilities. <em>Three projects that taught them.</em></h2>
+  <h2 class="headline" id="ab-h">Three projects <em>that led me here.</em></h2>
   <div class="ab-grid">
     <div class="ab"><svg id="fig-explain" viewBox="0 0 360 170" aria-hidden="true"></svg><h3>Explain: show the measurements, not just the warning.</h3><h4>Fairness in ICU foundation models</h4><p>Biomedical Informatics Group. A fairness metric suggested group differences in ICareFM, but much of it traced back to differences in event rates. A number is only as useful as its interpretation.</p></div>
     <div class="ab"><svg id="fig-ask" viewBox="0 0 360 170" aria-hidden="true"></svg><h3>Ask: know when to bring in an expert.</h3><h4>Nasal polyp active learning</h4><p>ivia Lab &amp; University Hospital Zurich. The model finds the endoscopy frames it's unsure about and asks ENT clinicians to focus there. I lead the detection model and acquisition pipeline.</p></div>
@@ -544,7 +577,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   </div>
   </div>
   <div class="foot">
-    <span>References: Goh et al., JAMA Netw Open, 2024. Wyatt et al., JAMIA 27(9), 2020.<br>Signals, simulations and dialogue on this page are illustrative.</span>
+    <span>References: WHO hypertension fact sheet, 2025. Goh et al., JAMA Netw Open, 2024. Wyatt et al., JAMIA 27(9), 2020.<br>Signals, simulations and dialogue on this page are illustrative.</span>
     <span>Katharina Alicia Krenzer, Zürich<br>Updated December 2026</span>
   </div>
 </footer>
@@ -705,22 +738,37 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     });
   })();
 
-  /* ---------- Approach: 30 days, a rise over the last 6 ---------- */
+  /* ---------- 100 adults with high blood pressure, 44 unaware ---------- */
   (function () {
-    var X0 = 30, X1 = 512, Y0 = 20, Y1 = 230, r = rng(21), lo = 50, hi = 70, pts = [];
-    for (var d = 0; d < 30; d++) pts.push(d >= 24 ? 58 + (d - 23) * 1.35 + (r() - 0.5) * 1.2 : 58 + (r() - 0.5) * 2.6);
-    var sx = function (d) { return X0 + d / 29 * (X1 - X0); }, sy = function (v) { return Y1 - (v - lo) / (hi - lo) * (Y1 - Y0); };
-    var svg = $('agent-axis').ownerSVGElement; svg.setAttribute('viewBox', '0 0 520 ' + (innerWidth <= 760 ? 480 : 380));
-    [52, 58, 64, 70].forEach(function (v) { el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: '#e2dad3' }, $('agent-axis')); label($('agent-axis'), X0 - 8, sy(v) + 4, v, { 'text-anchor': 'end' }); });
-    [[0, 'Day 1', 'start'], [9, 'Day 10', 'middle'], [19, 'Day 20', 'middle'], [29, 'Day 30', 'end']].forEach(function (p) { label($('agent-axis'), sx(p[0]), Y1 + 22, p[1], { 'text-anchor': p[2] }); });
-    var set = function (n, o) { for (var k in o) n.setAttribute(k, o[k]); };
-    set($('agent-band'), { x: X0, width: X1 - X0, y: sy(60.5), height: sy(55.5) - sy(60.5), fill: 'rgba(164,150,137,.22)' });
+    var g = $('who'), was;
+    function build() {
+      var small = innerWidth <= 760; if (small === was) return; was = small; g.textContent = '';
+      var cols = small ? 10 : 25, n = 100, st = small ? 34 : 49;
+      g.setAttribute('viewBox', '0 0 ' + ((cols - 1) * st + 28) + ' ' + (n / cols * st + 26));
+      for (var i = 0; i < n; i++) { var c = Math.floor(i / (n / cols)), r = i % (n / cols), un = i >= 56; el('circle', { cx: 14 + c * st, cy: 14 + r * st, r: small ? 9 : 12, fill: un ? 'none' : '#d8cdc3', stroke: un ? '#83343d' : '#d8cdc3', 'stroke-width': 2.5 }, g); }
+      var y = n / cols * st + 18, f = { style: 'font-size:' + (small ? 14 : 16) + 'px;fill:#241f1d' };
+      label(g, 2, y, '56 know', f); label(g, 14 + Math.floor(56 / (n / cols)) * st - 12, y, small ? '44 don\u2019t' : '44 don\u2019t know', { style: f.style.replace('#241f1d', '#83343d') + ';font-weight:700' });
+    }
+    build(); window.addEventListener('resize', build);
+  })();
+
+  /* ---------- Approach: the agent's certainty over 30 days, in three zones ---------- */
+  (function () {
+    var X0 = 0, X1 = 520, Y0 = 6, Y1 = 236, r = rng(21), g = $('belief'), pts = [];
+    g.setAttribute('viewBox', '0 0 520 262');
+    for (var d = 0; d < 30; d++) pts.push(d < 21 ? 9 + r() * 8 : d < 28 ? 13 + (d - 20) * 5.6 + r() * 3 : d === 28 ? 68 : 86);
+    var sx = function (d) { return X0 + 6 + d / 29 * (X1 - X0 - 14); }, sy = function (v) { return Y1 - v / 100 * (Y1 - Y0); };
+    [[0, 34, '#ebe4de', 'Let it go'], [34, 67, '#f1dcd9', 'Ask the patient'], [67, 100, '#dcb9b8', 'Bring in the clinician']].forEach(function (z) {
+      el('rect', { x: X0, width: X1 - X0, y: sy(z[1]), height: sy(z[0]) - sy(z[1]) - 2, fill: z[2] }, g);
+      label(g, X0 + 12, sy(z[1]) + 22, z[3], { style: 'font-size:14px;fill:#241f1d' });
+    });
+    [[0, 'Day 1', 'start'], [14.5, 'Day 15', 'middle'], [29, 'Day 30', 'end']].forEach(function (p) { label(g, p[0] ? p[0] > 20 ? X1 : sx(p[0]) : X0, Y1 + 20, p[1], { 'text-anchor': p[2], style: 'font-size:13px' }); });
     var path = function (a, b) { var s = ''; for (var i = a; i <= b; i++) s += (i === a ? 'M' : 'L') + sx(i).toFixed(1) + ' ' + sy(pts[i]).toFixed(1); return s; };
-    set($('agent-base'), { d: path(0, 23), stroke: '#8a7a6c' });
-    $('agent-rise').removeAttribute('stroke-linecap'); set($('agent-rise'), { d: path(23, 29), pathLength: 1, 'stroke-width': 3 });
-    $('agent-hl').remove();
-    el('circle', { cx: sx(29), cy: sy(pts[29]), r: 6, fill: '#83343d' }, $('agent-tag'));
-    label($('agent-tag'), sx(23) - 4, sy(66), '+' + Math.round(pts[29] - 58) + ' bpm vs. baseline', { 'text-anchor': 'end', style: 'fill:#83343d;font-weight:700;font-size:14px' });
+    el('path', { d: path(0, 20), fill: 'none', stroke: '#241f1d', 'stroke-width': 2 }, g);
+    [[1, 20, 27], [3, 27, 29]].forEach(function (q) {
+      el('path', { d: path(q[1], q[2]), fill: 'none', stroke: '#83343d', 'stroke-width': 3, pathLength: 1, 'data-from': q[0], 'class': 'fade' }, g);
+      el('circle', { cx: sx(q[2]), cy: sy(pts[q[2]]), r: 6, fill: '#83343d', 'data-from': q[0], 'class': 'fade' }, g);
+    });
   })();
 
   var fig = document.querySelector('[data-figure]'), steps = document.querySelectorAll('.step'), cur = -1;
@@ -729,73 +777,86 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     steps.forEach(function (s, i) { var b = s.querySelector('.card').getBoundingClientRect(); if ((b.top + b.bottom) / 2 < line) n = i; });
     if (n === cur) return; cur = n;
     steps.forEach(function (s, i) { s.classList.toggle('active', i === n); });
-    fig.querySelectorAll('[data-from]').forEach(function (e) { e.classList.toggle('on', +e.dataset.from <= n); });
+    fig.querySelectorAll('[data-from]').forEach(function (e) { e.classList.toggle('on', +e.dataset.from <= n && n <= +(e.dataset.to || 9)); });
   }
 
-  /* ---------- Try it: how often should the model ask? ---------- */
+  /* ---------- Run the clinic: let go, ask the patient, or call the clinician ---------- */
   (function () {
-    var N = 240, svg = $('try-svg'), r = rng(29372), cases = [];
+    var N = 240, SENS = 0.88, SPEC = 0.9, COST_REVIEW = 0.06, COST_ASK = 0.012; // missing a real case costs 1
+    var svg = $('try-svg'), r = rng(1164096), cases = [], REAL;
     function gauss() { return Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r()); }
     for (var i = 0; i < N; i++) {
-      var p = 1 / (1 + Math.exp(-gauss() * 2.3));
-      cases.push({ p: p, unsure: Math.min(p, 1 - p), aiWrong: r() < Math.min(p, 1 - p), docWrong: r() < 0.1 });
+      var p = 1 / (1 + Math.exp(0.75 - gauss() * 1.5)), real = r() < p;
+      cases.push({ p: p, real: real, u: r(), high: r() < (real ? SENS : 1 - SPEC) });
     }
-    var order = cases.slice().sort(function (a, b) { return b.unsure - a.unsure; });
-    order.forEach(function (c, i) { c.rank = i; });
-    var errs = []; // mistakes when the k least certain cases are handed over
-    for (var k = 0; k <= N; k++) errs.push(order.reduce(function (s, c, i) { return s + (i < k ? c.docWrong : c.aiWrong); }, 0));
-    var best = 0; for (k = 0; k <= N; k += 4) if (errs[k] < errs[best]) best = k;
+    REAL = cases.filter(function (c) { return c.real; }).length;
 
-    var VW, floorY, laneY, shade, R;
-    function build() {
-      svg.textContent = ''; var small = innerWidth <= 760; VW = small ? 420 : 1240; R = small ? 4.4 : 7;
-      var step = R * 2.35, bins = {}, nb = Math.floor((VW - 2 * R) / step), top = 0;
-      cases.forEach(function (c) {
-        // spread the crowded ends by plotting on a stretched scale
-        var u = 0.5 + Math.log(c.p / (1 - c.p)) / 13, b = Math.round(clamp(u, 0.01, 0.99) * nb);
-        c.h = bins[b] = (bins[b] === undefined ? -1 : bins[b]) + 1; c.x = R + b * step; top = Math.max(top, c.h + 1);
-      });
-      laneY = top * step + 4; floorY = laneY + 18 + top * step; var VH = floorY + 40;
-      svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + VH);
-      shade = el('rect', { y: 0, height: floorY + 8, fill: 'rgba(240,185,180,.09)' }, svg);
-      el('line', { x1: 0, x2: VW, y1: laneY + 10, y2: laneY + 10, stroke: 'rgba(255,255,255,.2)', 'stroke-dasharray': '2 5' }, svg);
-      el('line', { x1: 0, x2: VW, y1: floorY + 8, y2: floorY + 8, stroke: 'rgba(255,255,255,.4)' }, svg);
-      label(svg, 0, floorY + 30, small ? 'Sure: all is well' : 'Model is sure all is well'); label(svg, VW / 2, floorY + 30, 'Unsure', { 'text-anchor': 'middle' }); label(svg, VW, floorY + 30, small ? 'Sure: a problem' : 'Model is sure something is wrong', { 'text-anchor': 'end' });
-      label(svg, 0, small ? 14 : 16, small ? 'Clinician' : 'Reviewed by the clinician', { style: 'fill:#fff' }); label(svg, 0, laneY + 32, small ? 'AI alone' : 'Decided by the AI alone', { style: 'fill:#fff' });
-      svg.querySelectorAll('text').forEach(function (t) { t.style.fontSize = small ? '14px' : '15px'; });
-      cases.forEach(function (c) { c.n = el('circle', { cx: c.x, r: R, 'stroke-width': 2, cy: floorY - R - c.h * step }, svg); c.y0 = floorY - R - c.h * step; c.y1 = laneY - R - c.h * step; });
+    // Call the clinician when a miss would cost more than a review plus the price of a busy day.
+    // Ask the patient when the answer is worth more than the trouble of asking.
+    function rules(q, price) {
+      var th = COST_REVIEW + price, best = function (p) { return Math.min(p, th); };
+      return { th: th, ask: function (p) { var a = p * SENS + (1 - p) * (1 - SPEC), b = 1 - a; return q * (best(p) - a * best(p * SENS / a) - b * best(p * (1 - SENS) / b)) >= COST_ASK; } };
     }
-    var input = $('ask');
+    // Raise the price until the clinician's day is not overbooked
+    function run(cap, q) {
+      for (var price = 0; ; price += 0.004) {
+        var R = rules(q, price), out = [], seen = 0, missed = 0;
+        cases.forEach(function (c) {
+          var p = c.p, ask = R.ask(p);
+          if (ask && c.u < q) { var a = p * SENS + (1 - p) * (1 - SPEC); p = c.high ? p * SENS / a : p * (1 - SENS) / (1 - a); }
+          var up = p >= R.th; if (up) seen++; else if (c.real) missed++;
+          out.push({ ask: ask, up: up, missed: !up && c.real });
+        });
+        if (seen <= cap || price > 1) {
+          var lo = null, hi = null; for (var k = 1; k < 1000; k++) if (R.ask(k / 1000)) { if (lo === null) lo = k / 1000; hi = k / 1000; }
+          return { out: out, missed: missed, lo: lo === null ? R.th : lo, hi: hi === null ? R.th : hi, any: lo !== null };
+        }
+      }
+    }
+
+    var VW, X, floorY, laneY, R0, zones, small;
+    function build() {
+      svg.textContent = ''; small = innerWidth <= 760; VW = small ? 420 : 1240; R0 = small ? 4.2 : 6.6;
+      var step = R0 * 2.35, bins = {}, nb = Math.floor((VW - 2 * R0) / step), top = 0;
+      X = function (p) { return p * VW; };
+      cases.forEach(function (c) { var b = Math.min(nb, Math.floor(c.p * (nb + 1))); c.h = bins[b] = (bins[b] === undefined ? -1 : bins[b]) + 1; c.x = R0 + b * step; top = Math.max(top, c.h + 1); });
+      laneY = top * step + 34; floorY = laneY + 52 + top * step;
+      svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + (floorY + 40));
+      var fs = 'font-size:' + (small ? 14 : 16) + 'px;';
+      zones = ['rgba(255,255,255,.04)', 'rgba(240,185,180,.16)', 'rgba(255,255,255,.13)'].map(function (f) { return { box: el('rect', { y: laneY + 12, height: floorY - laneY - 4, fill: f }, svg) }; });
+      ['Let go', 'Ask the patient', small ? 'Clinician' : 'Straight to the clinician'].forEach(function (t, i) { zones[i].t = label(svg, 0, laneY + 34, t, { style: fs + 'fill:#fff' }); });
+      label(svg, 0, small ? 14 : 16, 'Reaches the clinician', { style: fs + 'fill:#fff' });
+      el('line', { x1: 0, x2: VW, y1: floorY + 8, y2: floorY + 8, stroke: 'rgba(255,255,255,.4)' }, svg);
+      label(svg, 0, floorY + 32, small ? 'Probably fine' : 'Agent thinks it is probably fine', { style: fs }); label(svg, VW, floorY + 32, small ? 'Almost certain' : 'Agent is almost certain something is wrong', { 'text-anchor': 'end', style: fs });
+      cases.forEach(function (c) { c.y0 = floorY - R0 - c.h * step; c.y1 = laneY - R0 - c.h * step; c.n = el('circle', { cx: c.x, cy: c.y0, r: R0, 'stroke-width': 2 }, svg); });
+    }
+    var cap = $('cap'), rep = $('rep');
+    function pc(v) { return Math.round(v * 100) + '%'; }
     function render() {
-      var k = +input.value, lo = 1e9, hi = -1e9;
-      cases.forEach(function (c) {
-        var asked = c.rank < k, wrong = asked ? c.docWrong : c.aiWrong;
-        c.n.style.cy = (asked ? c.y1 : c.y0) + 'px'; c.n.setAttribute('cy', asked ? c.y1 : c.y0);
-        c.n.style.fill = wrong ? 'transparent' : asked ? '#ffffff' : '#a5656b'; c.n.style.stroke = wrong ? '#ffb98a' : 'transparent';
-        if (asked) { lo = Math.min(lo, c.x); hi = Math.max(hi, c.x); }
+      var K = +cap.value, q = rep.value / 100, S = run(K, q), none = run(K, 0);
+      cases.forEach(function (c, i) {
+        var o = S.out[i], y = o.up ? c.y1 : c.y0; c.n.setAttribute('cy', y); c.n.style.cy = y + 'px';
+        c.n.style.fill = o.missed ? 'transparent' : o.ask ? '#f0b9b4' : o.up ? '#ffffff' : '#8a4f56'; c.n.style.stroke = o.missed ? '#ffb98a' : 'transparent';
       });
-      shade.setAttribute('x', k ? lo - R * 2 : VW / 2); shade.setAttribute('width', k ? hi - lo + R * 4 : 0);
-      input.style.setProperty('--v', k / N * 100 + '%');
-      $('ask-n').textContent = k + ' of ' + N; $('miss-n').textContent = errs[k];
-      $('miss-t').innerHTML = 'mistakes, shown as open rings.<br>AI alone makes ' + errs[0] + ', the clinician alone ' + errs[N] + '.';
-      var e = errs[k], v;
-      if (k === 0) v = '<b>It never asks.</b> Every uncertain case becomes a silent guess.';
-      else if (k === N) v = '<b>It asks about everything.</b> The clinician reviews all ' + N + ' cases, and the result is no better than working without the AI.';
-      else if (e <= errs[best] + 1) v = '<b>This is where the team beats both.</b> The clinician sees ' + Math.round(k / N * 100) + '% of the cases, the ones where their judgment counts most.';
-      else if (k < best) v = '<b>It asks too rarely.</b> The hardest cases are covered, but it still guesses on some it should hand over.';
-      else v = '<b>It asks too often.</b> The clinician is now checking cases the model already had right, and that costs attention.';
-      $('verdict').innerHTML = v;
+      [[0, S.lo], [S.lo, S.hi], [S.hi, 1]].forEach(function (z, i) {
+        var a = X(z[0]), w = Math.max(0, X(z[1]) - a); zones[i].box.setAttribute('x', a); zones[i].box.setAttribute('width', w);
+        zones[i].t.setAttribute('x', a + (small ? 5 : 10)); zones[i].t.style.opacity = w > (small ? [44, 100, 66] : [60, 130, 190])[i] ? 1 : 0;
+      });
+      cap.style.setProperty('--v', (K - 20) + '%'); rep.style.setProperty('--v', q / 0.9 * 100 + '%');
+      $('cap-n').textContent = K + ' of ' + N; $('rep-n').textContent = pc(q);
+      cap.setAttribute('aria-valuetext', K + ' of ' + N); rep.setAttribute('aria-valuetext', pc(q));
+      $('miss-n').textContent = S.missed;
+      $('miss-t').innerHTML = 'real cases missed out of ' + REAL + ', shown as open rings.' + (S.any ? '<br>Without asking patients: ' + none.missed + '.' : '');
+      var gain = none.missed - S.missed;
+      $('verdict').innerHTML = !S.any
+        ? '<b>Nobody is asked,</b> because nobody would reply. The agent can only rank alerts and hope: anything below ' + pc(S.hi) + ' is let go.'
+        : 'It lets alerts go below ' + pc(S.lo) + ', asks the patient up to ' + pc(S.hi) + ', and calls the clinician directly above that. ' +
+          (gain >= 3 ? '<b>Asking catches ' + gain + ' more real cases in the same clinic time.</b>' : '<b>Here asking barely helps:</b> ' + (K <= 40 ? 'the clinic is so full that better evidence has nowhere to go.' : 'too few patients reply.'));
     }
     build(); render();
-    var was = innerWidth <= 760;
-    window.addEventListener('resize', function () { var s = innerWidth <= 760; if (s !== was) { was = s; build(); render(); } });
-    // On first sight the slider moves by itself once, to show what it does
-    var touched = false; ['pointerdown', 'keydown'].forEach(function (ev) { input.addEventListener(ev, function () { touched = true; }); });
-    input.addEventListener('input', render);
-    once(input, function () {
-      var goal = Math.round(best * 0.45 / 4) * 4; if (reduced) { input.value = goal; render(); return; }
-      var t0 = 0; requestAnimationFrame(function go(t) { if (touched) return; t0 = t0 || t; var q = ss(0, 1600, t - t0); input.value = goal * q; render(); if (q < 1) requestAnimationFrame(go); });
-    });
+    var was = small;
+    window.addEventListener('resize', function () { if ((innerWidth <= 760) !== was) { was = !was; build(); render(); } });
+    cap.addEventListener('input', render); rep.addEventListener('input', render);
   })();
 
   /* ---------- Three small figures ---------- */
