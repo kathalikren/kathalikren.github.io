@@ -13,14 +13,13 @@
 <meta property="og:image" content="https://katharinakrenzer.com/portrait.jpg">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>document.documentElement.className = 'js';</script>
-<link rel="preload" as="image" href="portrait-cut.webp">
+<link rel="preload" as="image" href="portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
 <style>
 /* Quiet, editorial look: white and warm off-white, near-black ink, one burgundy.
-   One idea runs through the page: a signal line. It draws the portrait, becomes a patient's year,
-   and returns in the small figures further down. */
+   One idea runs through the page: a signal line. It becomes a patient's year and returns in the small figures further down. */
 :root {
   --bg: #ffffff; --bg-alt: #f5f2f0; --card: #ffffff;
   --ink: #241f1d; --text: #5b5756; --muted: #746e6a;
@@ -69,30 +68,40 @@ h1, h2, h3, h4 { text-wrap: balance; margin: 0; color: var(--ink); }
 .nav ul .nav-cv a:hover { background: var(--accent); border-color: var(--accent); color: #fff; text-decoration: none; }
 .nav .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
 
-/* The film: one pinned canvas from the portrait to a year of heartbeats */
+/* The film: one pinned canvas, from a single line to a year of heartbeats */
 .film { position: relative; }
 .stage-film { padding: 90px var(--gut) 60px; }
 .stage-film canvas { display: none; }
-.film-photo { display: block; width: 300px; height: auto; }
 .film-anchor { position: absolute; top: 0; }
-.js .film { height: calc(100vh + 6 * var(--u)); }
+.js .film { height: calc(100vh + 5.05 * var(--u)); }
 .js .stage-film { position: sticky; top: 0; height: 100vh; overflow: hidden; padding: 0; }
-@supports (height: 1svh) { .js .film { height: calc(100svh + 6 * var(--u)); } .js .stage-film { height: 100svh; } }
+@supports (height: 1svh) { .js .film { height: calc(100svh + 5.05 * var(--u)); } .js .stage-film { height: 100svh; } }
 .js .stage-film canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.js .film-photo { position: absolute; left: 0; top: 0; max-width: none; opacity: 0; }
-.js .film-anchor { top: calc(1.35 * var(--u)); }
+.js .film-anchor { top: calc(0.4 * var(--u)); }
 .js .beat { position: absolute; left: var(--gut); right: var(--gut); z-index: 2; }
-.js .beat:not(.hero) { opacity: 0; visibility: hidden; }
-.hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(46px, 6.5vw, 104px); line-height: 0.9; letter-spacing: -0.02em; }
-.hero h1 span { display: block; white-space: nowrap; }
+.js .beat { opacity: 0; visibility: hidden; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 72px; align-items: center; min-height: 100vh; padding-block: 100px 56px; }
+@supports (height: 1svh) { .hero { min-height: 100svh; } }
+.hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 6.3vw, 100px); line-height: 0.94; letter-spacing: -0.02em; }
+.hero h1 span { display: block; white-space: nowrap; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.hero h1 i { display: block; font-style: normal; }
+.portrait { margin: 0; height: min(72vh, 660px); aspect-ratio: 4 / 5; overflow: hidden; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 i { animation: rise-in 1.1s cubic-bezier(.2,.7,.1,1) backwards; }
+  .hero h1 span + span i { animation-delay: .1s; }
+  .portrait { animation: unveil 1.3s cubic-bezier(.6,0,.1,1) backwards; }
+  .portrait img { animation: settle 1.8s cubic-bezier(.2,.7,.1,1) backwards; }
+}
+@keyframes rise-in { from { transform: translateY(110%); } }
+@keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes settle { from { transform: scale(1.08); } }
 .hero h1 em { font-style: italic; color: var(--accent); }
 .hero .sub { max-width: 33em; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 32px; }
 .facts { display: flex; gap: 32px; margin: 44px 0 0; max-width: 560px; }
 .facts dt { font-size: 13px; color: var(--muted); }
 .facts dd { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.5; }
-.js .hero { top: 60px; bottom: 0; width: 52%; right: auto; display: flex; flex-direction: column; justify-content: center; }
-.js .hero, .js .stage-film { cursor: default; }
 .beat blockquote { margin: 0; font-family: var(--serif); font-size: clamp(36px, 6vw, 88px); line-height: 1; letter-spacing: -0.015em; color: var(--ink); max-width: 13em; text-wrap: balance; }
 .beat cite { display: block; margin-top: 24px; font-style: normal; font-size: 15px; color: var(--muted); }
 .beat .big { margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.4vw, 62px); line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); max-width: 17em; text-wrap: balance; }
@@ -230,19 +239,20 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .hobbies { margin-top: 28px !important; font-family: var(--serif); font-style: italic; font-size: 23px !important; line-height: 1.4; color: var(--accent); }
 
 /* Contact */
-.contact { background: var(--deep); color: #dcc6c2; padding-block: 140px 60px; }
-.contact h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(84px, 19vw, 300px); line-height: 0.8; letter-spacing: -0.04em; color: #fff; }
+.contact { background: var(--deep); color: #dcc6c2; padding-block: 100px 44px; }
+.contact h2 { color: #fff; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px 72px; align-items: start; }
 .contact h2 em { color: var(--rose); }
-.contact .sub { font-size: 20px; margin-top: 52px; }
+.contact .sub { font-size: 18px; margin-top: 8px; }
 .contact a, .contact .btn { color: #fff; border-color: rgba(255,255,255,.55); }
 .contact .btn:hover { background: #fff; color: var(--deep); }
 .contact .btn.ghost:hover { background: none; color: var(--rose); }
 .contact a:hover { color: var(--rose); }
 .contact :focus-visible { outline-color: #fff; }
-.cta { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 36px; align-items: center; }
-.addr { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 42px); line-height: 1.2; user-select: all; color: #fff; }
+.cta { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 26px; align-items: center; }
+.addr { font-family: var(--serif); font-size: clamp(25px, 2.5vw, 34px); line-height: 1.2; user-select: all; color: #fff; }
 .cta a:not(.btn) { text-decoration: underline; padding-block: 8px; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; margin-top: 110px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); font-size: 13px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; margin-top: 72px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); font-size: 13px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .rise { transition: transform 1s cubic-bezier(.2,.7,.2,1); }
@@ -262,7 +272,8 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .facts div { display: flex; gap: 10px; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .js .hero { width: auto; right: var(--gut); top: auto; bottom: 24px; display: block; }
+  .hero { grid-template-columns: 1fr; align-content: center; gap: 28px; padding-block: 84px 48px; }
+  .portrait { order: -1; height: min(42vh, 110vw); max-width: 100%; }
 }
 @media (max-width: 760px) {
   :root { --u: 72vh; }
@@ -273,7 +284,8 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .hero-cta { margin-top: 18px; gap: 10px 20px; }
   .hero-cta .btn { font-size: 13px; letter-spacing: 0.04em; gap: 10px; }
   .hero-cta .btn.arrow { padding-inline: 18px; }
-  .facts { display: none; }
+  .facts { margin-top: 28px; }
+  .contact-grid { grid-template-columns: 1fr; }
   .cap h3 { font-size: 24px; }
   .js .beat.up { top: 96px; }
   .js .beat.cap { top: 236px; }
@@ -302,7 +314,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .well-grid { gap: 14px; }
   .well-grid .copy { margin-bottom: 24px; }
   .well-grid figure:last-child { margin-top: 56px; }
-  .contact { padding-block: 100px 40px; }
+  .contact { padding-block: 72px 36px; }
 }
 </style>
 </head>
@@ -325,16 +337,9 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 </nav>
 
 <main>
-<!-- The film: portrait → one line → many wrists → three visits → a whole year.
-     data-in / data-out are scroll positions in units of --u. -->
-<section class="film" aria-label="Introduction">
-  <span class="film-anchor" id="vision"></span>
-  <div class="stage-film">
-    <img class="film-photo" src="portrait-cut.webp" alt="Portrait of Katharina Alicia Krenzer" width="1000" height="1335">
-    <canvas aria-hidden="true"></canvas>
-
-    <div class="beat hero" data-in="-1" data-out="0.22">
-      <h1><span>Katharina Alicia</span> <span><em>Krenzer</em></span></h1>
+<header class="hero band">
+    <div class="hero-copy">
+      <h1><span><i>Katharina Alicia</i></span> <span><i><em>Krenzer</em></i></span></h1>
       <p class="sub">Building AI that leaves clinicians and patients empowered, not intimidated. AI now moves faster than we can absorb, and in medicine that speed must earn trust. I want systems where humans and AI improve together, so that empathy and compassion stay at the heart of care, however capable AI becomes.</p>
       <div class="hero-cta"><a class="btn arrow" href="Katharina_Alicia_Krenzer_CV.pdf" target="_blank" rel="noopener">View CV</a><a class="btn ghost" href="#approach">See my approach</a></div>
       <dl class="facts">
@@ -343,6 +348,15 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
         <div><dt>Working with</dt><dd>University Hospital, Schulthess Klinik</dd></div>
       </dl>
     </div>
+    <figure class="portrait"><img src="portrait.jpg" alt="Portrait of Katharina Alicia Krenzer" width="1000" height="1335" fetchpriority="high"></figure>
+</header>
+
+<!-- The film: one line → many wrists → three visits → a whole year.
+     data-in / data-out are scroll positions in units of --u. -->
+<section class="film" aria-label="The gap between visits">
+  <span class="film-anchor" id="vision"></span>
+  <div class="stage-film">
+    <canvas aria-hidden="true"></canvas>
 
     <div class="beat up" data-in="0.95" data-out="1.75">
       <blockquote>“The future is already here. It's just not very evenly distributed.”</blockquote>
@@ -514,7 +528,9 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 </main>
 
 <footer class="contact band" id="contact">
-  <h2>Let's <em>talk.</em></h2>
+  <div class="contact-grid">
+  <h2 class="headline">Let's <em>talk.</em></h2>
+  <div>
   <p class="sub">Research collaborations, clinical AI, wearable data and PhD opportunities.</p>
   <div class="cta">
     <span class="addr" id="email">kkrenzer@student.ethz.ch</span>
@@ -524,6 +540,8 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     <a href="https://www.linkedin.com/in/katharina-alicia-krenzer-58485b323" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/kathalikren" target="_blank" rel="noopener">GitHub</a>
     <a href="Katharina_Alicia_Krenzer_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+  </div>
+  </div>
   </div>
   <div class="foot">
     <span>References: Goh et al., JAMA Netw Open, 2024. Wyatt et al., JAMIA 27(9), 2020.<br>Signals, simulations and dialogue on this page are illustrative.</span>
@@ -557,19 +575,15 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   /* ---------- The film ---------- */
   (function () {
     var film = document.querySelector('.film'), stage = film.querySelector('.stage-film');
-    var cv = stage.querySelector('canvas'), c = cv.getContext('2d'), photo = stage.querySelector('.film-photo');
-    var hero = stage.querySelector('.hero');
+    var cv = stage.querySelector('canvas'), c = cv.getContext('2d');
     var beats = [].map.call(stage.querySelectorAll('.beat'), function (n) { return { n: n, a: +n.dataset.in, b: +n.dataset.out, o: -1 }; });
 
-    // Darkness of the portrait, 96 rows by 150 columns, 6 bits per cell
-    var ROWS = 96, COLS = 150, A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-    var src = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAMSWYWXWWSQNHCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIPYdipqqokcVjlpy34667774zvmaNEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQfruwyyyyy12202122234555577656651rcNEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGVjuwxz2233345666511100200zz244566666654ucJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAESjvwz024556887898870v244332110233335556677641qUCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHarwz1444123336679--7xqz45643224321222344566788643wcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIdvz02331z12567878-_-4vou356764346788766433565667997321fHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFarwz12112343345789--_6xmnv34422223688-----8865777778-9723zYDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQquwz000245555677677786xkls0774345566756789-_--967978778-9402sNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABXtvwy047-__-68978998643zrhksy366667668888777569--_9798898779614xSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADetuvz47-___9876421zyxvqnljgkqv011121233434456655469_-9977--878822yZBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHirsv289___-60xutrpommlkigeabgmrsvvwwy00001112234453237-98869-9789310cBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJkprx4899__5volhgedcbaZaZXYWWZabegillnprtvxyy0134454321z159796--988941zVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIlpqw4779_-ynifdaXVUTUTSTUUTUTSSSRTSSUXbdghjlosw0457766530yz5995-9998-51wRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANomou3568_-vkgcZWTTRQRQQPQQRRSQPONPPONOPRTVXZbcfjnrv17--99830xy696__-9794ytRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALnpot0365-_ykheaXVSRQOONNMMOOPPNMMMMLMMLMLMOQTUXZbdgkqx4-__987zxw288_--8591woMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACjrqqx0446_5niecZWUSQOMMMMMMMMMLLLJIIIIJIIIJLLMPRUWZaeinrx5_-655xuvz5-_--867yteDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATtrmvw053-_vjgdaXVURONNMLJJJKKKJKJJIHHHIHHGHIKLMOQTVWafikot586262utvw39---563voWCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMutqmuuz55_9ofddYWVUSRPONMLJJIIJJJKJIIIIJHGGHHIKLNQSSTXacfimw843250uuvu39975460sgPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACmwspqrvz47_7ldbaYWUTRQPONLKJKJIIIIJJIIIIIHGGHGGIJLNOQSVXZcejq454144zssrx1576445xpXLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaxsrjqptw28_3icZYXVUTSQQPNLKHGHHHHIHHHGGGGGGGFEFIJJKNOPRTWZcfkx63248zzsto40345522uiVGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOuutnlopprz-9ygaZYWWVTSQQONKIHHHIHHGGGGFFFFGFGGGGHIJJJKLOSWYadiu7246-12wtpt5122534zqbPBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADiwsqmmoomry97ugcbaYXWTSQOLLJIJIIIJHGGGFEGFFFFHIJJJJKLLKKNRVYbeju7139-23xtsn27z22523wkUHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOqxsoplmqmsx87yrongdbZVTQNLLKLKJJJJHHFGHGGIHJKMLKLNPSUVVTSTWZcfkx9228925zvrqu85026330vcMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADhwusqpjlqorx8-yrqt1320yvtogeVTPKKLJJKOQVZagikoqrssttstsqomliggio383376233tsqq545056130kREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQqxur0illonry31gZXXYeksx1010wojcSOMLNRWiluxxxz221yuoidZVSSVXbfmnu772363242trno444139340vYJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADXvuus3glnnqtz02iZciehdgjnqstwvshXSOOOSXfnsststurmidcaXVWWVWXZbemy760441322uqmq1441y-6z2zhOBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALiyvs10gmrnwu302zuz3798560yuttrokaSJJORWbgkklomitv0x0zvqifcXYbcgqzz205x213wwrlsz371x8-10ztWDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASpyts8wilssxx537786rh28694thtsnpmfUOLNSdijijeirngXw5569-561phegkouzx01w302tvrkuw371z8_7x0zeGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUvxwv8simtvxx3z22vqmjiuuwmYbekhjjeVNLOWegdZPbgicYWat210sqxwtidekmqvw2vz113qvpmtw23107__0xzpPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWywvz3ojorzxw0rvogdbdceYXVUSSWeefcRJJQXbZWVVPNQSVYaabZZcaZWTPSXfkptyxv0z22osrov0w2106-_6wyvXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbyvx3uqkqqzwxwombVTTTTRRPNMNQVYZcbQKNSXaWUSOMKHHIJKKLNMLLLKKNQXdjqtuq0yz0zrusnv1y15059_9zyyjDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAayvy3swlrs1uzsmdTNLMKLLJJKMPSXZadXPLLQWbXTSNKIIIGFFFFFFFFGHHKSYflpupr3yzxywusrx1004439_-4x0sSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZwx1xuzout1wyuiUPOOOMLJIJKNQUYZbZTOJJQUYZWSMHGFGGGGFFGGHHGHKOWbimrsry2zww0xuxw01023448_-70yxgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAguyzxz0wsx1z0oZRPNNLKKIHHJMRWabZUQMKLPTYddWOHDDDEEEFEEFFHHJMTbelovsy31xtx1014030128146_984yzpKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACluzyz2z2zy11weVPNMLIIHGGHJLSYZYVRPNMLLPWbfcXQJFDCCCDDDEEEFLOXbhpsxv240vuy5195031209336_7861yvZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAChuxy04043240obVPNLJIGGHKPSRVZceaTNMPTWcfheZaeYQOKGEDEEDDDFJSbfluuxy623tu165-6z24329316_5757xxlFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACYuvz1424534xkbVSPOLJJKOTWYWYerwrnjknquy1ztmklfQRURNJJIIJKMOZejrwvw3720sr27997222329606_56581wrHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACXtwz205343-ykcYVSQOOPRVYWTUYYehikmtutvqkieaVQLIJPVTRQOOORUYdgnwxxy634tsp3_97713242-506-75496ztVBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWsw1013359_1lfbXVUUTTUTSSSTUWWWWVWaegaVTOLKKJIIJJNUVTTTTVZdfjt1tw44z4sqp4_97403356-5z59721882uhFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQtxzy136--_5lgdaXWVUUWWVUTUTTTTROQSQNLJLMJJJKLJLMMPUVUUVYbeipyxty7y32rls69993x143486y776107-6wnLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVszy0678___-pgdaWUSQUYZaYWVUUSRQMPQOMMKMNLLLNOOQRPPQSTVVXbfmtyrv55z3ypkx687-3w123584y7741y5-81rRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASrzy4679--__3gdaWSRNOUahliihhihhfcYSRXceddccbYZZbYVTUROQTYeotrty6136sqo1565-1s22188z16631y2-94vZBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKqz1378-_-___wfcZVTPMOPXkxz010000zxyxxvvwwxzz010xrdTTNMQUbiqsru44666qpu2657-1q02467w2651zz2-86zhCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJoy2236-__-___vfdaYVQPMNWhqx0yxvvssuuuwvtuwyz0yqdQKMNLRVbhnsrs0468-yruu26289xqy1348x4630wy19971rGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAClzy3248___-___zhecaWTUSTXcjpvxxuldfdqtppqsqpkdWQMKKMTXdjoprry168-6xuxw43087vnv1466y5511vy1-884wOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABlux1336-___-___3lfdcXWYWWYaadknrsrsrssqniebZVTQOPQTXagnqrquy158-94xxxz73z83rmq1283z7501wy0-894zZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkkuz3156-__----_8sfcbWUXWVYbcdddefefecaYZZYXTRPQSWYdltsssuy067__71zyv17zz80oltz2-y3872zxy098851kGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhilwz2458_-8999-__2jdaWVWTTUVWXYYZYZZaaaYXURPOOQVYfqwvtwx00699_-01vyx44zz8ujlux29v79830z0089763sUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfgduy3655--87788___9tfbYWTQOMMNNLMNNNOONMMMMLMQUYfq0zy03216---911xvw143u13thlwy04x9986w1217-665xbEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAadVs0367468855489___-qhdZWTPMLKJIHIHHHIJKKKKMQVZhs13346445---7212yww102qzyphmx0yy39-65y441587560kJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWcSo0366575725267____sfeebYWRPNNLKLMLLMLNNOQSWclw24467777---81242xtzw0ypuxhimy2xs7--742611666462vQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVdNmz375595522125-___tfabffecYVUUUVUTRQRRTSVcjqy13578899--9732380sx1u0rptufgly3xt89-634702665345zhHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQaNm1475788450025-___uebbdhjhghgfddcbabcegkptx145677799_-8950333styuwwjpxreeox2wv5996368127554140uQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZTSr247486756y134-___sgabdijiebcglqsuvwxz02355665768988876632320tvyuutjqwngeqw2sw96-54683466420x3vjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASQiu1564-7677z035_-73pgcccgihfbWVWaglqtwxyz01333566755442222002xtwsutqjrtmgfsuzsu-7945492657530vw0tZCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVYnuz6589456601353yy1ogddeghgdcZWUSUXcfhjlnqsuvy2170zxuxxyz1y0ztvvqsuojqwmhistwtt97-43883658640vpxusPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIYliot5693446310vrtwvwmfedefggfdaXVTTTVXZacfhkoprwz0sunnqsw01wyttwuqtupnsvkimsswst86-34996566641zqmyulEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYcjWVm6634336yqnmoposzmgeddfhfdcaZWUTUWWWXYadhhhjrzqpnijlpv01uwstwtprwmlurojqtsvsp93_757976638530wjkxtZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMZWfTQe223434oRLYUUWm24ligeefhgdbYWTSSRSUVTVYccdeelzkoigggmu10vspowsrsukowrohrxsvwm858--5864554932xrcdwtQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHIPbjru111xqkRNJOQRZgz4tligfeeffecZWTSTSTVVXXZaabbbfyiniffhju1ytnokttrssloqyrhrwqvyn586__68747534841xnWiwqGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEHHKc191lhgeYTLLLLLRbm33rnljheeefffcaXUUUVVXYZaaaaaaaauljkefgjr2yqonntvtrnoqp1sgsyszwtt757--88737534660wmVgvgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABJZnrz6-9uZPPSUTPLKLLKNco2vrnnmljhfffffecZYXWXZaZZbbaaZYZZhqilffhkl0tgonpxvusmqop0vfrxrw0vqz667-999545452452ynXhvbAAAAAAAAAAAAAAAAAAAAAAAAAAAABGOVZisv38899-zgRPQQSSUPKKLPMKVt2rnmlklmmkhgffffecaZYaabaaaaZYYYZZbqhjnhijktuckorxvwtoortwxgrywt2zsuz7869--98515612320ueivbBAAAAAAAAAAAAAAAAAAABHQaipx58------_-8vgTMNPQRWXSJGHNVMKXwxnkijnkmmmljhgghgedcbZbbbaaaZYXYZZabdshkjhgZftlhquvwtspnsvxvgsszu00yqxz39779_-87335532110qntdCAAAAAAAAAAAAABIUgs389--__-----982qdOMNORSSTURHBADLUUJb0tjgffhkpmlllljhghgeddcZabbbaZYYYYZZabbhphlaTSSmrgmutvsrpqtvzugnu12t2zxrx2156569999974543200ywrbGAAAAAAAAAAAm08---_-________9xgUONOOOPQQRRRKDAADHQXUg2qjgfegjlmnkjjkkihggeccaaabccbbaYYZabcdefijSZUSPVqmntrsqqnqvv0wgmtv4zy41ztv0333446777798875420yxvmSDAAAAAAAAA9---________-7seSONNNOPOPQQQRMEAABEJITcu2rkfefhjlkjkmljjjhdeefdcbcccdeeedbaabcdefbOKXRZWSPZtsprlomkmrz0vgpsvy223663ywy25654355665567876420xtmRCAAAAAAA----9-----5rZPNNONMMNOQQQQRMEAABBGGKSk22uliijjkkkljjjjllkgcbceddcddefffedbaabdcXQNSPIYYZWRPmtrpmjiihlr0yfopxwy33399840yxxz13321z00000123321yvsndTMEAAA_____-7xhTLKLNNNMLLNPQQROKEBABBCFLKWs2yqmlmnmmllkkhhgfkmmhbZabbbbcddddeedcaZSKCBCLVNMLRZYTagiorpjjefiihripq021wy0y57876421zyywwvwxxyyyyyyyxxyxxwuspkbV_____oRKKHGJLNMJJKMNNQNHEBBCDBBGOPWq0rjhhjkjkjkljhhhhhgjkkdYXZZbabcdceddbXOCAACEHJECGLMSWWfgaafnqlkggkeZdnyz444112z15666677655654455656777899998888863______-6wjaSNJJLNNPYcYEDCDDDFFEOSYWksedcefgffhhihhiiihhihfefaUUWZcdceffdcHABHGGHJMOEFKRkwlabedYaekoniljdabr089785455345455678899-____________________-____________81vndak1nJCCCDHNLKLQbRIhpdccefeddedddfgfeegecYYYbfdbadgglmlkWBBCEKJKLNLDFPWu20naWbecbZYYfionhjy44_--__98---98---____________________________________________8YCADDDIPOMJJcdCKdlaccdegeffeeeffddbXWXYYabegmsopolkiiKFGHHIHIJJHEGIbqtms63kYYddcXUSUbeaz93-_-____9779________________________________________________qGEFDEJLIMNKTeLBBKhfcdedeehgfffffgcXVXZaadfflsrmlkiihfIGFFFHGHJJLIGOegdnk5_-9zmZUbfdddfi1887_-__978-__________________________________________________sEBEKEEGMKOVNGFBACIigeddfhegggghhfcaZZbcfgkpurplllaWUTOPQSSPMJFCFNUURUZVg___9_-94ulgbVah476767789_--__________________________________________________9VDEKHFKLKUQDACCAACIlgfijfghihhiiigedbccegkptmmkiOHFKVTSNHDBBCGMMIEFSRJQw___--9___---6uu88_---_________________________________________________________8eMKHILLNHDBAABBAABKkfgghgijkkkkihgecedegikjkkbHDEHQRQIEDCCEEDBADObZNRY-___98_______-z177_-____________________________________________________________-VJKLMMEAAAAAABAAABNjggghhjkkkjigeeceefgijjiRFFHGGFFEDDDEEEDEGOageVSTo___-9________-y587-_-___________________________________________________________8RLMKFCBCBBABCCCCBABMigihhiigijhggfedeghijbLHIHEDDDDDEDDDCCGPZegbTONP3__-9_________8y6_5-_-___________________________________________________________pGECBBFGGFFFGHIJJJIILeiffgfggikiggffhhjkjVKIIGEDCDDDDDDDEGOXcfZQKLOPb___-_________9715_8-_-___________________________________________________________8kJDDFFFHHHHHIJJJKLLLNWijhghihjkjjijjkliOHHHHGFDDFGFFEFJPWcdWMHILNPRt__9_________--466--9_9________________________________________________________-83pbXTSRMHHGGHIJJJLLMMMNOQesmhiikjjijklmeIFGGGHHHHHGGFHMRVZYRJFHIKMOQT8__9________-_-2789-9--_______________________________________________________72qcYXVUTUWWSOMKKKKMMNNNMNOQUiwokkkjjkkmlVIHIIHGHIJIGFJOSUURKFFFGIJLNPQh___9______-___767_89-99_____________________________________________________-5weURPPPQRRQPQSUVTSTRPONMLMNOTawvnijjjknhSMLKJIHGGHIJNQSRNIFFGGHJKLNOQTXy___9_____-___9687_99_88____________________________________________________83qZTPNMLKLMNOOPPQRSTTVWYVSPMLMPWmzsjiiklZQMJHFFFGILPRQNJGGILLMMMMLLLNRWch8___--_______997_7-_7_89-_________________________________________________-2viXTPNMLKKKKKKMNNOPPQRSUUTSSROPPTd0xpljgTLGEDEGJKMNNNLJKKLLKKLMNOQRSUWYYYj_____-______--_8_7--_98__________________________________________________9vgZWUQPOMMKLKLKKKLLMMOPPQRSTTTSRPOPWv1xmUHCBCDEGIJKLMLKKKKLLMNNMLKJIIIKMPSTs___________-___9-8-9__8_________________________________________________5pZUTSRRPPONMMMMLLLLLLMMNNPQQRRRRQPPOQn0ZEABDGHJKJJJJJKJKJJJIHHHGHFFFGHJLOSTV3________--_____-_-9-__9________________________________________________zYRONOPRRQPPOONNNMMMMMLLLLLLLMMMMLLMLSYVcMEFGGGGHHHHIHHIHGGGGGGGGGHIIHIKLNQTVb-_____---________--9____-_____________________________________________-vaTONMMMNPPPPOOONNNNNNMMLLLLKJJJGEEFHaeZOYWFCDFFGHHIIIIJJJJJKKJJJJJJIHHIJLNRTVl_____-___________-8-_________________________________________________6kXSPONMLLMMMNOOOOOOONNNNOOPPPPPOLIIIJNcXSPaPHILNNOOOPPPPQQQQQRRQRRQPONNMMMMPSVXw__________________9_-_______________________________________________ycVRONMLKLLLLLLLNOONNNMMMMNNNNNMLIHGFEEIPRObOFJNRRQQPPOONNNNNMLMLKKJJJJIIIHIJMRVY6__________________-_____________________________________________', map = new Float32Array(ROWS * COLS);
-    for (var i = 0; i < src.length; i++) map[i] = A.indexOf(src[i]) / 63;
-    var HERO = 52; // the row that turns into the patient's year
+    var ROWS = 96;
+    var HERO = 52; // the row we follow as one patient's year
 
     // A year of resting heart rate per row
     var DAYS = 365, years = [];
-    for (i = 0; i < ROWS; i++) {
+    for (var i = 0; i < ROWS; i++) {
       var r = rng(i === HERO ? 7 : 7919 * (i + 11) * (i + 3) % 2147483647), v = 58, a = new Float32Array(DAYS);
       if (i !== HERO) for (var w = 0; w < 20; w++) r();
       var b1 = 30 + r() * 300, b2 = 30 + r() * 300;
@@ -586,33 +600,21 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     function date(d) { var m = 0; while (d >= MLEN[m]) d -= MLEN[m++]; return (d + 1) + ' ' + MONTHS[m]; }
 
-    var W, H, dpr, box, gut, narrow, stacked, U, start = 0, lastKey = '';
-    var lens = { x: 0.43, y: 0.40, r: 0, tx: 0.43, ty: 0.40, over: false };
+    var W, H, dpr, gut, narrow, U, lastKey = '';
     function layout() {
       W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      narrow = W <= 760; stacked = matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)').matches; gut = Math.max(20, (W - 1240) / 2);
-      U = (film.offsetHeight - H) / 6;
-      var ph, pw;
-      if (stacked) {
-        ph = clamp(hero.offsetTop - 74, 120, W * 1.2); pw = ph * 0.749;
-        box = { x: (W - pw) / 2, y: hero.offsetTop - ph - 14, w: pw, h: ph };
-      } else {
-        ph = Math.min(H - 84, W * 0.44 / 0.749); pw = ph * 0.749;
-        box = { x: Math.min(W - pw - gut * 0.4, W * 0.555), y: H - ph, w: pw, h: ph };
-      }
-      photo.style.width = box.w + 'px'; photo.style.height = box.h + 'px';
-      photo.style.transform = 'translate(' + box.x + 'px,' + box.y + 'px)';
+      narrow = W <= 760; gut = Math.max(20, (W - 1240) / 2);
+      U = (film.offsetHeight - H) / 5.05;
       lastKey = '';
     }
 
     function traceAt(arr, u) { u = Math.abs(u); if (u > 1) u = 2 - u; u = clamp(u, 0, 1) * (DAYS - 1); // mirrored past the ends
       var k = Math.floor(u), f = u - k; return k >= DAYS - 1 ? arr[DAYS - 1] : arr[k] + (arr[k + 1] - arr[k]) * f; }
 
-    function draw(now) {
-      if (!start) start = now;
-      var p = clamp(-film.getBoundingClientRect().top / U, 0, 6), t = now / 1000;
-      var intro = reduced ? 9 : (now - start) / 1000;
+    function draw() {
+      // p runs from 0.95 to 6; enter is how far the section has scrolled into view
+      var top = film.getBoundingClientRect().top, p = 0.95 + clamp(-top / U, 0, 5.05), enter = reduced ? 1 : ss(0.75, 0, top / H);
 
       beats.forEach(function (b) {
         var o = ss(b.a - 0.14, b.a, p) * (1 - ss(b.b, b.b + 0.14, p));
@@ -621,70 +623,29 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
         b.n.style.transform = reduced ? '' : 'translateY(' + ((p < b.a ? 1 : -1) * (1 - o) * 26).toFixed(1) + 'px)';
       });
 
-      // Nothing moves on its own after the first chapter, so skip identical frames
-      var settled = p > 1.02 || reduced, key = p.toFixed(4) + (settled ? '' : t);
+      var key = p.toFixed(4) + '_' + enter.toFixed(3);
       if (key === lastKey) return; lastKey = key;
 
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = 'round';
 
-      var flat = ss(0.12, 0.95, p);             // portrait → flat
-      var join = ss(0.3, 1.0, p);               // rows → one line
       var fan = ss(1.75, 2.15, p) * (1 - ss(2.8, 3.1, p));
-      var grow = ss(0.75, 1.2, p);              // flat line → a year
       var axisY = narrow ? H * 0.70 : H * 0.72;
       var amp = mix(narrow ? 5.5 : 8, narrow ? 8 : 12, ss(1, 1.4, p) - fan * 0.8) * H / 900;   // px per bpm
       var x0 = gut, x1 = W - gut;
 
-      /* rows */
+      /* one line, then many wrists, then one again */
       if (p < 3.15) {
-        var left = stacked ? 0 : box.x - box.w * 0.13;
-        var lx = mix(left, 0, join), fadeW = mix(stacked ? 1 : box.w * 0.24, 1, join);
-        var grad = c.createLinearGradient(lx, 0, lx + fadeW, 0); grad.addColorStop(0, 'rgba(36,31,29,0)'); grad.addColorStop(1, 'rgba(36,31,29,1)');
-        var gradH = c.createLinearGradient(lx, 0, lx + fadeW, 0); gradH.addColorStop(0, 'rgba(131,52,61,0)'); gradH.addColorStop(1, 'rgba(131,52,61,1)');
-        var every = box.h / ROWS < 3.6 ? 2 : 1, gap = box.h / ROWS, k = 2 * Math.PI / (narrow ? 4.2 : 5.6), sweep = intro / 1.7;
+        c.save(); c.beginPath(); c.rect(0, 0, W * enter, H); c.clip();
         for (var pass = 0; pass < 2; pass++) for (var i = 0; i < ROWS; i++) {
-          var isH = i === HERO; if (isH !== (pass === 1) || i % every) continue;
-          var alpha = isH ? 1 : Math.max((1 - ss(0.55, 0.98, p)) * 0.86, fan * 0.34);
-          if (isH) alpha *= 1 - ss(2.95, 3.12, p);
-          if (alpha < 0.01) continue;
-          var yp = box.y + (i + 0.5) * gap;
-          var yFan = mix(axisY, mix(H * (narrow ? 0.5 : 0.5), H * 1.02, i / (ROWS - 1)), isH ? 0 : fan);
-          var y = mix(yp, yFan, join), yearAmp = amp * grow * (isH ? 1 : 0.42);
-          c.globalAlpha = alpha; c.strokeStyle = isH ? gradH : grad; c.lineWidth = isH ? mix(1.3, 2, grow) : mix(narrow ? 0.75 : 1, 0.8, join);
-          c.beginPath(); c.moveTo(lx, y + (grow ? -(traceAt(years[i], (lx - x0) / (x1 - x0)) - 58) * yearAmp : 0));
-          if (flat < 1) {
-            c.lineTo(box.x, y - (grow ? (traceAt(years[i], (box.x - x0) / (x1 - x0)) - 58) * yearAmp : 0));
-            var bx = box.x, ex = box.x + box.w, dx = narrow ? 1 : 1.35, row = i * COLS, idle = false;
-            for (var x = bx; x <= ex; x += dx) {
-              var u = (x - bx) / box.w, cx = u * COLS - 0.5, ci = clamp(Math.floor(cx), 0, COLS - 2), dk = mix(map[row + ci], map[row + ci + 1], clamp(cx - ci, 0, 1));
-              var on = clamp((sweep * 1.35 - u - i * 0.002) * 4, 0, 1);
-              var am = dk * gap * every * 0.78 * (1 - flat) * on * ss(0, 0.07, u) * ss(1, 0.93, u);
-              if (am < 0.08 && !grow) { if (!idle) c.lineTo(x, y); idle = true; continue; } // flat stretches need no points
-              if (idle) { c.lineTo(x - dx, y); idle = false; }
-              c.lineTo(x, y + am * Math.sin(k * x + i * 2.1 + t * 1.6) - (grow ? (traceAt(years[i], (x - x0) / (x1 - x0)) - 58) * yearAmp : 0));
-            }
-            c.lineTo(W, y - (grow ? (traceAt(years[i], (W - x0) / (x1 - x0)) - 58) * yearAmp : 0));
-          } else {
-            for (x = 0; x <= W + 3; x += 3) c.lineTo(x, y - (traceAt(years[i], (x - x0) / (x1 - x0)) - 58) * yearAmp);
-          }
+          var isH = i === HERO; if (isH !== (pass === 1)) continue;
+          var alpha = isH ? 1 - ss(2.95, 3.12, p) : fan * 0.34; if (alpha < 0.01) continue;
+          var y = isH ? axisY : mix(axisY, mix(H * 0.5, H * 1.02, i / (ROWS - 1)), fan), a = amp * (isH ? 1 : 0.42);
+          c.globalAlpha = alpha; c.strokeStyle = isH ? '#83343d' : '#241f1d'; c.lineWidth = isH ? 2 : 0.8; c.beginPath();
+          for (var x = 0; x <= W + 3; x += 3) c[x ? 'lineTo' : 'moveTo'](x, y - (traceAt(years[i], (x - x0) / (x1 - x0)) - 58) * a);
           c.stroke();
         }
-        c.globalAlpha = 1;
+        c.restore();
       }
-
-      /* the real photo, resolved out of the lines inside a soft lens */
-      var open = ss(1.3, 2.5, intro) * (1 - ss(0.02, 0.28, p));
-      lens.x += (lens.tx - lens.x) * 0.09; lens.y += (lens.ty - lens.y) * 0.09;
-      lens.r += ((lens.over ? 0.52 : 0.40) - lens.r) * 0.06;
-      if (reduced) { lens.x = lens.tx; lens.y = lens.ty; lens.r = 0.40; }
-      if (open > 0.01) {
-        var R = lens.r * box.w * open * (1 + (reduced ? 0 : 0.03 * Math.sin(t * 1.1))), px = lens.x * box.w, py = lens.y * box.h;
-        var m = 'radial-gradient(ellipse ' + R.toFixed(1) + 'px ' + (R * 1.18).toFixed(1) + 'px at ' + px.toFixed(1) + 'px ' + py.toFixed(1) + 'px,#000 52%,transparent 100%)';
-        photo.style.webkitMaskImage = m; photo.style.maskImage = m; photo.style.opacity = 1;
-        c.save(); c.globalCompositeOperation = 'destination-out'; c.translate(box.x + px, box.y + py); c.scale(1, 1.18);
-        var g = c.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, '#000'); g.addColorStop(0.6, '#000'); g.addColorStop(1, 'transparent');
-        c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill(); c.restore();
-      } else photo.style.opacity = 0;
 
       /* the year */
       if (p > 2.9) {
@@ -723,13 +684,6 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
       }
     }
 
-    stage.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      var b = stage.getBoundingClientRect(), x = (e.clientX - b.left - box.x) / box.w, y = (e.clientY - b.top - box.y) / box.h;
-      lens.over = x > -0.05 && x < 1.05 && y > 0;
-      lens.tx = lens.over ? x : 0.43; lens.ty = lens.over ? y : 0.40;
-    });
-    stage.addEventListener('pointerleave', function () { lens.over = false; lens.tx = 0.43; lens.ty = 0.40; });
     window.addEventListener('resize', layout);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     layout(); whileVisible(stage, draw);
