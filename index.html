@@ -607,8 +607,8 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     function loop(t) { id = 0; if (!on) return; fn(t); id = requestAnimationFrame(loop); }
     new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; if (on && !id) id = requestAnimationFrame(loop); }).observe(node);
   }
-  function once(node, fn, share) {
-    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); } }, { threshold: share || 0.35 });
+  function once(node, fn) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); } }, { threshold: 0.35 });
     io.observe(node);
   }
 
@@ -871,18 +871,24 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 
     // On first sight the sliders move by themselves: from a full clinic where nobody is asked to the starting values
     if (!reduced) {
-      var goalCap = +cap.value, goalRep = +rep.value, touched = false;
-      [cap, rep].forEach(function (n) { ['pointerdown', 'keydown'].forEach(function (ev) { n.addEventListener(ev, function () { touched = true; }); }); });
+      var goalCap = +cap.defaultValue, goalRep = +rep.defaultValue, touched = false;
+      [cap, rep].forEach(function (n) { ['pointerdown', 'keydown'].forEach(function (ev) { n.addEventListener(ev, function () { touched = true; verdict.setAttribute('aria-live', 'polite'); }); }); });
       var verdict = $('verdict'); verdict.setAttribute('aria-live', 'off');
-      cap.value = 20; rep.value = 0; render();
-      once(svg, function () {
-        var t0 = 0;
+      var runId = 0;
+      var rewind = function () { runId++; cap.value = 20; rep.value = 0; render(); };
+      var play = function () {
+        var id = ++runId, t0 = 0;
         requestAnimationFrame(function go(t) {
-          t0 = t0 || t; var q = ss(500, 3300, t - t0), c = Math.round((20 + (goalCap - 20) * q) / 10) * 10, a = Math.round(goalRep * q / 10) * 10;
-          if (!touched && (c !== +cap.value || a !== +rep.value)) { cap.value = c; rep.value = a; render(); }
-          if (q < 1 && !touched) requestAnimationFrame(go); else verdict.setAttribute('aria-live', 'polite');
+          if (touched || id !== runId) return;
+          t0 = t0 || t; var q = ss(600, 4600, t - t0), c = Math.round((20 + (goalCap - 20) * q) / 10) * 10, a = Math.round(goalRep * q / 10) * 10;
+          if (c !== +cap.value || a !== +rep.value) { cap.value = c; rep.value = a; render(); }
+          if (q < 1) requestAnimationFrame(go); else verdict.setAttribute('aria-live', 'polite');
         });
-      }, 0.55);
+      };
+      rewind();
+      // Start once the sliders are on screen, so dots and sliders are seen moving together; rewind after the section has left
+      new IntersectionObserver(function (es) { if (!touched && es[es.length - 1].isIntersecting) play(); }, { threshold: 0.9 }).observe(rep);
+      new IntersectionObserver(function (es) { if (!touched && !es[es.length - 1].isIntersecting) { verdict.setAttribute('aria-live', 'off'); rewind(); } }).observe(svg.closest('.try'));
     }
   })();
 
