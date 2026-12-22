@@ -154,11 +154,27 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .try .headline { color: #fff; }
 .try .headline em { color: var(--rose); }
 .try b { color: #fff; }
-.try-fig { margin-top: 56px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 44px; }
+.choice { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center; padding: 20px 26px 22px; text-align: left; font: inherit; font-size: 16px; color: #dcc6c2; background: rgba(255, 255, 255, .05); border: 1.5px solid rgba(255, 255, 255, .22); border-radius: 22px; cursor: pointer; transition: background-color .3s, border-color .3s; }
+.choice:hover { border-color: var(--rose); }
+.choice[aria-pressed=true] { background: rgba(240, 185, 180, .16); border-color: var(--rose); }
+.choice:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.choice b { grid-column: 1 / -1; font: 600 27px/1.15 var(--serif); color: #fff; }
+.choice span { grid-column: 1 / -1; }
+.choice .bar { display: block; height: 10px; margin-top: 12px; border-radius: 6px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.choice .bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--rose); transition: width .8s cubic-bezier(.2,.7,.2,1); }
+.choice strong { margin-top: 12px; min-width: 7.6em; text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.try .verdict { margin: 26px 0 0; font-size: 18px; min-height: 1.75em; }
+.try-fig { margin-top: 30px; }
 .try-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
-.try-fig svg text { fill: #cbb0ac; }
-.try-fig circle { transition: cy .8s cubic-bezier(.3,1.15,.4,1), fill .3s, stroke .3s; }
-.try-ctl { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 72px; align-items: start; margin-top: 36px; }
+.try-fig svg > circle { transition: opacity .4s; }
+.person { fill: #b98d8b; stroke: transparent; stroke-width: 2; transition: transform .9s cubic-bezier(.3,.9,.3,1), fill .45s, stroke .45s; }
+.person.asked { fill: #7c4a4e; stroke: #fff; }
+.person.replied, .person.picked { fill: #fff; }
+.person.found { fill: var(--rose); }
+.person.missed { fill: transparent; stroke: #ffb98a; }
+.person.fine { fill: #6a3a40; }
+.time { margin-top: 40px; max-width: 620px; }
 .try label { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; color: #fff; }
 .try output { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .try input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 6px 0 0; background: transparent; cursor: grab; }
@@ -169,12 +185,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .try input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -13px; border-radius: 50%; background: #fff; border: 8px solid var(--rose); }
 .try input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 8px solid var(--rose); }
 .try input[type=range]:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.try input + label { margin-top: 14px; }
-.try .verdict { margin: 14px 0 0; min-height: 5.25em; max-width: 38em; }
-.try-score { display: flex; align-items: flex-end; gap: 20px; }
-.try-score .n { font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; font-size: clamp(96px, 11vw, 160px); line-height: 0.75; letter-spacing: -0.03em; color: #fff; min-width: 1.05em; }
-.try-score p { margin: 0; line-height: 1.5; }
-.try .fine { font-size: 13px; margin: 44px 0 0; max-width: 62em; }
+.try .fine { font-size: 13px; margin: 32px 0 0; max-width: 62em; }
 
 /* Four questions */
 .qs { padding-block: 140px 110px; }
@@ -182,7 +193,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .q-list li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px 64px; align-items: baseline; padding-block: 30px; border-top: 1px solid var(--line); }
 .q-list h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.01em; transition: color .35s, transform .5s cubic-bezier(.2,.7,.2,1); }
 .q-list p { margin: 0; max-width: 34em; }
-@media (hover: hover) { .q-list li:hover h3 { color: var(--accent); transform: translateX(14px); font-style: italic; } }
+@media (hover: hover) { .q-list li:hover h3 { color: var(--accent); transform: translateX(14px); } }
 
 .four { padding-block: 120px; background: var(--bg-alt); }
 .between { padding-block: 110px; }
@@ -316,11 +327,15 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .why, .stats, .scene, .try, .qs, .abilities, .work, .people { padding-block: 88px; }
   .scene { padding-bottom: 0; }
   .wellbeing { padding-bottom: 88px; }
-  .stat-grid, .try-ctl, .ab-grid, .pub-grid, .people-grid { grid-template-columns: 1fr; gap: 56px; }
-  .try-ctl { gap: 32px; }
-  .try-score { order: -1; }
+  .stat-grid, .ab-grid, .pub-grid, .people-grid { grid-template-columns: 1fr; gap: 56px; }
   .pub-grid { padding-block: 80px; }
   .q-list li { grid-template-columns: 1fr; }
+  .choices { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
+  .choice { padding: 15px 18px 17px; }
+  .choice b { font-size: 24px; }
+  .choice .bar, .choice strong { margin-top: 8px; }
+  .try .verdict { font-size: 16px; min-height: 5.25em; margin-top: 20px; }
+  .try-fig { margin-top: 12px; }
   .tl li, .tl li > div { grid-template-columns: 1fr; gap: 6px; }
   .tl p { grid-column: 1; grid-row: auto; }
   .story { grid-template-columns: 1fr; gap: 0; }
@@ -447,20 +462,19 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 </section>
 
 <section class="try band" aria-labelledby="try-h">
-  <h2 class="headline" id="try-h">Now run <em>the clinic.</em></h2>
-  <p class="sub">Each dot is one smartwatch alert, placed by how sure the agent is that something is wrong. The clinician's time is limited, and not every patient replies. Change both, and watch the agent move its own rules.</p>
-  <div class="try-fig"><svg id="try-svg" role="img" aria-label="Simulated alerts arranged by the agent's certainty, in three zones: let go, ask the patient, clinician. Alerts that reach the clinician move up."></svg></div>
-  <div class="try-ctl">
-    <div>
-      <label for="cap"><span>Alerts the clinician has time for</span><output id="cap-n" for="cap"></output></label>
-      <input id="cap" type="range" min="20" max="120" step="10" value="80">
-      <label for="rep"><span>Patients who reply when asked</span><output id="rep-n" for="rep"></output></label>
-      <input id="rep" type="range" min="0" max="90" step="10" value="60">
-      <p class="verdict" id="verdict" aria-live="polite"></p>
-    </div>
-    <div class="try-score"><span class="n" id="miss-n">0</span><p id="miss-t"></p></div>
+  <h2 class="headline" id="try-h">100 alerts, one clinician. <em>Who gets seen?</em></h2>
+  <p class="sub">This morning, 100 smartwatches raised an alert. <b>37 of these people really need care,</b> but nobody knows which ones. The clinician only has time for some of them. How should the AI choose?</p>
+  <div class="choices" role="group" aria-label="How should the AI choose?">
+    <button type="button" class="choice" data-plan="0" aria-pressed="false"><b>Take the strongest alerts</b><span>Go by the watch alone.</span><i class="bar"><i></i></i><strong></strong></button>
+    <button type="button" class="choice" data-plan="1" aria-pressed="false"><b>Ask the patients first</b><span>Request a quick reading, then choose.</span><i class="bar"><i></i></i><strong></strong></button>
   </div>
-  <p class="fine">Simulated data with example costs, for illustration. The agent's certainty is calibrated, and a patient's own measurement is assumed to catch 88% of real cases and clear 90% of healthy ones.</p>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="try-fig"><svg id="try-svg" role="img" aria-label="100 people. Those chosen move into the clinician's room; then it shows who really needed care."></svg></div>
+  <div class="time">
+    <label for="cap"><span>How many people can the clinician see today?</span><output id="cap-n" for="cap"></output></label>
+    <input id="cap" type="range" min="10" max="60" step="10" value="40">
+  </div>
+  <p class="fine">Simulated patients, for illustration. Six in ten reply when asked, and their reading catches 88% of those who need care and clears 90% of those who don't.</p>
 </section>
 
 <section class="qs band" id="plan" aria-labelledby="arms-h">
@@ -656,7 +670,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
       if (Math.abs(i - 284) < 4) v += 0.8;
       year[i] = v;
     }
-    var VISITS = [[40, 'GP'], [200, 'Check-up'], [330, 'Clinic']];
+    var VISITS = [[40, 'Family doctor'], [200, 'Check-up'], [330, 'Hospital']];
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     function date(d) { var m = 0; while (d >= MLEN[m]) d -= MLEN[m++]; return (d + 1) + ' ' + MONTHS[m]; }
 
@@ -791,105 +805,100 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     fig.querySelectorAll('[data-from]').forEach(function (e) { e.classList.toggle('on', +e.dataset.from <= n && n <= +(e.dataset.to || 9)); });
   }
 
-  /* ---------- Run the clinic: let go, ask the patient, or call the clinician ---------- */
+  /* ---------- 100 alerts, one clinician: who gets seen? ---------- */
   (function () {
-    var N = 240, SENS = 0.88, SPEC = 0.9, COST_REVIEW = 0.06, COST_ASK = 0.012; // missing a real case costs 1
-    var svg = $('try-svg'), r = rng(1164096), cases = [], REAL;
+    var N = 100, SENS = 0.88, SPEC = 0.9, REPLY = 0.6, r = rng(9566155), people = [], sec = document.querySelector('.try');
     function gauss() { return Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r()); }
     for (var i = 0; i < N; i++) {
-      var p = 1 / (1 + Math.exp(0.75 - gauss() * 1.5)), real = r() < p;
-      cases.push({ p: p, real: real, u: r(), high: r() < (real ? SENS : 1 - SPEC) });
+      var p = 1 / (1 + Math.exp(0.75 - gauss() * 1.5)), ill = r() < p;
+      people.push({ p: p, ill: ill, replies: r() < REPLY, high: r() < (ill ? SENS : 1 - SPEC) });
     }
-    REAL = cases.filter(function (c) { return c.real; }).length;
-
-    // Call the clinician when a miss would cost more than a review plus the price of a busy day.
-    // Ask the patient when the answer is worth more than the trouble of asking.
-    function rules(q, price) {
-      var th = COST_REVIEW + price, best = function (p) { return Math.min(p, th); };
-      return { th: th, ask: function (p) { var a = p * SENS + (1 - p) * (1 - SPEC), b = 1 - a; return q * (best(p) - a * best(p * SENS / a) - b * best(p * (1 - SENS) / b)) >= COST_ASK; } };
-    }
-    // Raise the price until the clinician's day is not overbooked
-    function run(cap, q) {
-      for (var price = 0; ; price += 0.004) {
-        var R = rules(q, price), out = [], seen = 0, missed = 0;
-        cases.forEach(function (c) {
-          var p = c.p, ask = R.ask(p);
-          if (ask && c.u < q) { var a = p * SENS + (1 - p) * (1 - SPEC); p = c.high ? p * SENS / a : p * (1 - SENS) / (1 - a); }
-          var up = p >= R.th; if (up) seen++; else if (c.real) missed++;
-          out.push({ ask: ask, up: up, missed: !up && c.real });
-        });
-        if (seen <= cap || price > 1) {
-          var lo = null, hi = null; for (var k = 1; k < 1000; k++) if (R.ask(k / 1000)) { if (lo === null) lo = k / 1000; hi = k / 1000; }
-          return { out: out, missed: missed, lo: lo === null ? R.th : lo, hi: hi === null ? R.th : hi, any: lo !== null };
-        }
-      }
+    var ILL = people.filter(function (c) { return c.ill; }).length;
+    function update(p, high) { var a = p * SENS + (1 - p) * (1 - SPEC); return high ? p * SENS / a : p * (1 - SENS) / (1 - a); }
+    // Who gets the K places? how = 0: strongest alerts. how = 1: ask everyone whose answer could change the choice, then rank again.
+    function choose(K, how) {
+      var cut = people.map(function (c) { return c.p; }).sort(function (a, b) { return b - a; })[K];
+      var list = people.map(function (c, i) {
+        var ask = how === 1 && update(c.p, true) > cut && update(c.p, false) < cut;
+        return { i: i, ill: c.ill, ask: ask, got: ask && c.replies, score: ask && c.replies ? update(c.p, c.high) : c.p };
+      });
+      var seen = list.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, K);
+      return { list: list, seen: seen, found: seen.filter(function (c) { return c.ill; }).length, asked: list.filter(function (c) { return c.ask; }).length, replies: list.filter(function (c) { return c.got; }).length };
     }
 
-    var VW, X, floorY, laneY, R0, zones, small;
+    var svg = $('try-svg'), cap = $('cap'), verdict = $('verdict'), btns = [].slice.call(sec.querySelectorAll('.choice'));
+    var small, home, seat, seats = [], text = {}, timers = [], how = -1, shown = [false, false];
     function build() {
-      svg.textContent = ''; small = innerWidth <= 760; VW = small ? 420 : 1240; R0 = small ? 4.2 : 6.6;
-      var step = R0 * 2.35, bins = {}, nb = Math.floor((VW - 2 * R0) / step), top = 0;
-      X = function (p) { return p * VW; };
-      cases.forEach(function (c) { var b = Math.min(nb, Math.floor(c.p * (nb + 1))); c.h = bins[b] = (bins[b] === undefined ? -1 : bins[b]) + 1; c.x = R0 + b * step; top = Math.max(top, c.h + 1); });
-      laneY = top * step + 34; floorY = laneY + 52 + top * step;
-      svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + (floorY + 40));
-      var fs = 'font-size:' + (small ? 14 : 16) + 'px;';
-      zones = ['rgba(255,255,255,.04)', 'rgba(240,185,180,.16)', 'rgba(255,255,255,.13)'].map(function (f) { return { box: el('rect', { y: laneY + 12, height: floorY - laneY - 4, fill: f }, svg) }; });
-      ['Let go', 'Ask the patient', small ? 'Clinician' : 'Straight to the clinician'].forEach(function (t, i) { zones[i].t = label(svg, 0, laneY + 34, t, { style: fs + 'fill:#fff' }); });
-      label(svg, 0, small ? 14 : 16, 'Reaches the clinician', { style: fs + 'fill:#fff' });
-      el('line', { x1: 0, x2: VW, y1: floorY + 8, y2: floorY + 8, stroke: 'rgba(255,255,255,.4)' }, svg);
-      label(svg, 0, floorY + 32, small ? 'Probably fine' : 'Agent thinks it is probably fine', { style: fs }); label(svg, VW, floorY + 32, small ? 'Almost certain' : 'Agent is almost certain something is wrong', { 'text-anchor': 'end', style: fs });
-      cases.forEach(function (c) { c.y0 = floorY - R0 - c.h * step; c.y1 = laneY - R0 - c.h * step; c.n = el('circle', { cx: c.x, cy: c.y0, r: R0, 'stroke-width': 2 }, svg); });
-    }
-    var cap = $('cap'), rep = $('rep');
-    function pc(v) { return Math.round(v * 100) + '%'; }
-    function render() {
-      var K = +cap.value, q = rep.value / 100, S = run(K, q), none = run(K, 0);
-      cases.forEach(function (c, i) {
-        var o = S.out[i], y = o.up ? c.y1 : c.y0; c.n.setAttribute('cy', y); c.n.style.cy = y + 'px';
-        c.n.style.fill = o.missed ? 'transparent' : o.ask ? '#f0b9b4' : o.up ? '#ffffff' : '#8a4f56'; c.n.style.stroke = o.missed ? '#ffb98a' : 'transparent';
+      svg.textContent = ''; seats = []; small = innerWidth <= 760;
+      var W = small ? 420 : 1240, sx = small ? 30 : 37, sy = small ? 36 : 46, cols = small ? 14 : 20, rcols = small ? 14 : 10;
+      var top = 44, rx = small ? 0 : W - rcols * sx, ry = small ? top + 8 * sy + 58 : top, k = small ? 0.8 : 1;
+      home = function (i) { return [(i % cols) * sx + sx / 2, top + Math.floor(i / cols) * sy + sy / 2]; };
+      seat = function (i) { return [rx + (i % rcols) * sx + sx / 2, ry + Math.floor(i / rcols) * sy + sy / 2]; };
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (small ? ry + 5 * sy + 4 : top + 6 * sy + 4));
+      var fs = 'fill:#fff;font-size:' + (small ? 16 : 18) + 'px';
+      text.wait = label(svg, 0, 20, '', { style: fs }); text.room = label(svg, rx, ry - 24, '', { style: fs });
+      for (var i = 0; i < 60; i++) { var q = seat(i); seats.push(el('circle', { cx: q[0], cy: q[1], r: small ? 12 : 15, fill: 'rgba(255,255,255,.07)' }, svg)); }
+      people.forEach(function (c) {
+        c.g = el('g', { 'class': 'person' }, svg); var b = el('g', { transform: 'scale(' + k + ')' }, c.g);
+        el('circle', { cx: 0, cy: -8, r: 5.6 }, b); el('path', { d: 'M-9.5 14v-4.5a9.5 9.5 0 0 1 19 0V14z' }, b);
       });
-      [[0, S.lo], [S.lo, S.hi], [S.hi, 1]].forEach(function (z, i) {
-        var a = X(z[0]), w = Math.max(0, X(z[1]) - a); zones[i].box.setAttribute('x', a); zones[i].box.setAttribute('width', w);
-        zones[i].t.setAttribute('x', a + (small ? 5 : 10)); zones[i].t.style.opacity = w > (small ? [44, 100, 66] : [60, 130, 190])[i] ? 1 : 0;
-      });
-      cap.style.setProperty('--v', (K - 20) + '%'); rep.style.setProperty('--v', q / 0.9 * 100 + '%');
-      $('cap-n').textContent = K + ' of ' + N; $('rep-n').textContent = pc(q);
-      cap.setAttribute('aria-valuetext', K + ' of ' + N); rep.setAttribute('aria-valuetext', pc(q));
-      $('miss-n').textContent = S.missed;
-      $('miss-t').innerHTML = 'real cases missed out of ' + REAL + ', shown as open rings.' + (S.any ? '<br>Without asking patients: ' + none.missed + '.' : '');
-      var gain = none.missed - S.missed;
-      $('verdict').innerHTML = !S.any
-        ? '<b>Nobody is asked,</b> because nobody would reply. The agent can only rank alerts and hope: anything below ' + pc(S.hi) + ' is let go.'
-        : 'It lets alerts go below ' + pc(S.lo) + ', asks the patient up to ' + pc(S.hi) + ', and calls the clinician directly above that. ' +
-          (gain >= 3 ? '<b>Asking catches ' + gain + ' more real cases in the same clinic time.</b>' : '<b>Here asking barely helps:</b> ' + (K <= 40 ? 'the clinic is so full that better evidence has nowhere to go.' : 'too few patients reply.'));
     }
-    build(); render();
-    var was = small;
-    window.addEventListener('resize', function () { if ((innerWidth <= 760) !== was) { was = !was; build(); render(); } });
-    cap.addEventListener('input', render); rep.addEventListener('input', render);
+    function put(c, q, cls, delay) { c.g.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; c.g.style.transitionDelay = (delay || 0) + 'ms'; c.g.setAttribute('class', 'person ' + (cls || '')); }
+    function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function stop() { timers.forEach(clearTimeout); timers = []; }
+    function room() {
+      var K = +cap.value; seats.forEach(function (n, i) { n.style.opacity = i < K ? 1 : 0; });
+      $('cap-n').textContent = K + ' people'; cap.setAttribute('aria-valuetext', K + ' people'); cap.style.setProperty('--v', (K - 10) / 50 * 100 + '%');
+      text.room.textContent = 'The clinician has time for ' + K;
+    }
+    function scores() {
+      btns.forEach(function (b, i) {
+        var f = choose(+cap.value, i).found; b.setAttribute('aria-pressed', how === i);
+        b.querySelector('.bar i').style.width = shown[i] ? f / ILL * 100 + '%' : '0';
+        b.querySelector('strong').textContent = shown[i] ? 'Finds ' + f + ' of ' + ILL : '\u00a0';
+      });
+    }
+    function waiting() { people.forEach(function (c, i) { put(c, home(i)); }); text.wait.textContent = 'Everyone with an alert'; }
+    // place everyone; reveal = show who really needed care
+    function place(R, reveal, quick) {
+      var at = {}; R.seen.slice().sort(function (a, b) { return b.ill - a.ill || a.i - b.i; }).forEach(function (c, s) { at[c.i] = s; });
+      people.forEach(function (c, i) {
+        var s = at[i], here = s !== undefined;
+        put(c, here ? seat(s) : home(i), reveal ? (c.ill ? (here ? 'found' : 'missed') : 'fine') : (here ? 'picked' : ''), reveal || quick || !here ? 0 : s * 14);
+      });
+      text.wait.textContent = reveal ? 'Not seen: ' + (ILL - R.found) + ' needed care' : 'Not seen today';
+      if (reveal) text.room.textContent = 'Seen: ' + R.found + ' needed care';
+    }
+    function say(R) {
+      var other = choose(+cap.value, 0).found, more = R.found - other;
+      verdict.innerHTML = how === 0
+        ? 'The clinician sees the ' + cap.value + ' strongest alerts. <b>' + (ILL - R.found) + ' people who need care go unseen.</b>'
+        : 'The AI asks ' + R.asked + ' people for a reading and ' + R.replies + ' reply. <b>' + (more > 0 ? more + ' more ' + (more === 1 ? 'person' : 'people') + ' who need' + (more === 1 ? 's' : '') + ' care get' + (more === 1 ? 's' : '') + ' seen, in the same clinic time.' : 'Here it finds just as many people.') + '</b>';
+    }
+    function final() { var R = choose(+cap.value, how); shown[how] = true; room(); place(R, true, true); scores(); say(R); }
+    function run(n, done) {
+      stop(); how = n; var R = choose(+cap.value, n);
+      if (reduced) { final(); return; }
+      waiting(); room(); scores(); var t = 700;
+      if (n === 1) {
+        verdict.textContent = 'The AI asks for a quick reading\u2026';
+        later(t, function () { R.list.forEach(function (c) { if (c.ask) people[c.i].g.setAttribute('class', 'person ' + (c.got ? 'replied' : 'asked')); }); text.wait.textContent = R.asked + ' asked, ' + R.replies + ' reply'; }); t += 1700;
+      } else verdict.textContent = 'The AI picks the strongest alerts\u2026';
+      later(t, function () { place(R, false); });
+      later(t + 1900, function () { final(); if (done) later(2600, done); });
+    }
+    function rewind() { stop(); how = -1; shown = [false, false]; cap.value = cap.defaultValue; waiting(); room(); scores(); verdict.innerHTML = '&nbsp;'; }
 
-    // On first sight the sliders move by themselves: from a full clinic where nobody is asked to the starting values
-    if (!reduced) {
-      var goalCap = +cap.defaultValue, goalRep = +rep.defaultValue, touched = false;
-      [cap, rep].forEach(function (n) { ['pointerdown', 'keydown'].forEach(function (ev) { n.addEventListener(ev, function () { touched = true; verdict.setAttribute('aria-live', 'polite'); }); }); });
-      var verdict = $('verdict'); verdict.setAttribute('aria-live', 'off');
-      var runId = 0;
-      var rewind = function () { runId++; cap.value = 20; rep.value = 0; render(); };
-      var play = function () {
-        var id = ++runId, t0 = 0;
-        requestAnimationFrame(function go(t) {
-          if (touched || id !== runId) return;
-          t0 = t0 || t; var q = ss(600, 4600, t - t0), c = Math.round((20 + (goalCap - 20) * q) / 10) * 10, a = Math.round(goalRep * q / 10) * 10;
-          if (c !== +cap.value || a !== +rep.value) { cap.value = c; rep.value = a; render(); }
-          if (q < 1) requestAnimationFrame(go); else verdict.setAttribute('aria-live', 'polite');
-        });
-      };
-      rewind();
-      // Start once the sliders are on screen, so dots and sliders are seen moving together; rewind after the section has left
-      new IntersectionObserver(function (es) { if (!touched && es[es.length - 1].isIntersecting) play(); }, { threshold: 0.9 }).observe(rep);
-      new IntersectionObserver(function (es) { if (!touched && !es[es.length - 1].isIntersecting) { verdict.setAttribute('aria-live', 'off'); rewind(); } }).observe(svg.closest('.try'));
-    }
+    var touched = false;
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { touched = true; verdict.setAttribute('aria-live', 'polite'); run(i); }); });
+    cap.addEventListener('input', function () { touched = true; stop(); if (how < 0) how = 0; shown = [true, true]; final(); });
+    build(); rewind();
+    window.addEventListener('resize', function () { if ((innerWidth <= 760) !== small) { build(); if (how < 0) rewind(); else { stop(); final(); } } });
+    if (reduced) { shown = [true, true]; how = 1; final(); return; }
+    // Shows both ways once by itself, when the people are on screen; starts over if the visitor comes back without having tried it
+    verdict.setAttribute('aria-live', 'off');
+    new IntersectionObserver(function (es) { if (!touched && how < 0 && es[es.length - 1].isIntersecting) run(0, function () { run(1); }); }, { threshold: 0.7 }).observe(svg);
+    new IntersectionObserver(function (es) { if (!touched && !es[es.length - 1].isIntersecting) rewind(); }).observe(sec);
   })();
 
   /* ---------- Three small figures ---------- */
