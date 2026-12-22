@@ -161,7 +161,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 .try-fig { margin-top: 56px; }
 .try-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .try-fig svg text { fill: #cbb0ac; }
-.try-fig circle { transition: cy .55s cubic-bezier(.3,1.2,.4,1), fill .3s, stroke .3s; }
+.try-fig circle { transition: cy .8s cubic-bezier(.3,1.15,.4,1), fill .3s, stroke .3s; }
 .try-ctl { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 72px; align-items: start; margin-top: 36px; }
 .try label { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; color: #fff; }
 .try output { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -612,8 +612,8 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     function loop(t) { id = 0; if (!on) return; fn(t); id = requestAnimationFrame(loop); }
     new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; if (on && !id) id = requestAnimationFrame(loop); }).observe(node);
   }
-  function once(node, fn) {
-    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); } }, { threshold: 0.35 });
+  function once(node, fn, share) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); } }, { threshold: share || 0.35 });
     io.observe(node);
   }
 
@@ -899,6 +899,22 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     var was = small;
     window.addEventListener('resize', function () { if ((innerWidth <= 760) !== was) { was = !was; build(); render(); } });
     cap.addEventListener('input', render); rep.addEventListener('input', render);
+
+    // On first sight the sliders move by themselves: from a full clinic where nobody is asked to the starting values
+    if (!reduced) {
+      var goalCap = +cap.value, goalRep = +rep.value, touched = false;
+      [cap, rep].forEach(function (n) { ['pointerdown', 'keydown'].forEach(function (ev) { n.addEventListener(ev, function () { touched = true; }); }); });
+      var verdict = $('verdict'); verdict.setAttribute('aria-live', 'off');
+      cap.value = 20; rep.value = 0; render();
+      once(svg, function () {
+        var t0 = 0;
+        requestAnimationFrame(function go(t) {
+          t0 = t0 || t; var q = ss(500, 3300, t - t0), c = Math.round((20 + (goalCap - 20) * q) / 10) * 10, a = Math.round(goalRep * q / 10) * 10;
+          if (!touched && (c !== +cap.value || a !== +rep.value)) { cap.value = c; rep.value = a; render(); }
+          if (q < 1 && !touched) requestAnimationFrame(go); else verdict.setAttribute('aria-live', 'polite');
+        });
+      }, 0.55);
+    }
   })();
 
   /* ---------- Three small figures ---------- */
