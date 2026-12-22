@@ -189,12 +189,24 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 @media (hover: hover) { .q-list li:hover h3 { color: var(--accent); transform: translateX(14px); font-style: italic; } }
 
 .plan-h { margin-top: 120px; }
-.plan { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.plan li { position: relative; padding: 34px 32px 0 0; border-top: 2px solid var(--accent); }
-.plan li::before { content: ""; position: absolute; left: 0; top: -8px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
-.plan li:last-child::before { width: 22px; height: 22px; top: -12px; }
-.plan h3 { font-family: var(--serif); font-size: 29px; font-weight: 600; line-height: 1.1; }
-.plan p { margin: 10px 0 0; }
+.gantt, .years { list-style: none; margin: 0; padding: 0; }
+.gantt { margin-top: 56px; padding-block: 26px; display: grid; gap: 12px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 25%); }
+.gantt li { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.gantt span { grid-column: var(--a) / var(--b); position: relative; display: flex; align-items: center; min-height: 52px; padding: 8px 44px 8px 22px; border-radius: 28px; background: #ecd3cf; color: var(--ink); font-size: 16px; line-height: 1.25; transform-origin: 0 50%; }
+.gantt span::after { content: ""; position: absolute; right: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.gantt .alt span { background: none; box-shadow: inset 0 0 0 1.5px #cf9f9c; }
+.gantt .goal span { background: var(--accent); color: #fff; }
+.gantt .goal span::after { background: #fff; }
+.years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.years li { padding: 22px 28px 0 0; }
+.years h3 { font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1.1; }
+.years small { display: block; margin-bottom: 4px; font: 400 15px/1.4 var(--sans); color: var(--accent); }
+.years p { margin: 10px 0 0; }
+.plan-note { margin: 40px 0 0; font-size: 15px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .gantt span { transition: clip-path 1s cubic-bezier(.3,.1,.1,1) calc(var(--a) * 90ms); clip-path: inset(0 0 0 0); }
+  .gantt.pre span { clip-path: inset(0 100% 0 0); }
+}
 
 /* Three abilities */
 .abilities { padding-block: 130px; background: var(--bg-alt); }
@@ -274,8 +286,8 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .well-grid { grid-template-columns: 1fr 1fr; }
   .well-grid .copy { grid-column: 1 / -1; padding: 0; }
   .ab-grid { gap: 36px; }
-  .plan h3 { font-size: 25px; }
-  .plan li { padding-right: 20px; }
+  .years h3 { font-size: 26px; }
+  .gantt span { font-size: 14px; }
   .story { gap: 36px; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
@@ -294,10 +306,11 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .btn { padding-inline: 22px; }
   .contact-grid, .why-copy { grid-template-columns: 1fr; }
   .plan-h { margin-top: 80px; }
-  .plan { grid-template-columns: 1fr; margin-left: 7px; }
-  .plan li { padding: 0 0 40px 28px; border-top: 0; border-left: 2px solid var(--accent); }
-  .plan li::before, .plan li:last-child::before { left: -8px; top: 6px; width: 14px; height: 14px; }
-  .plan li:last-child { border-color: transparent; padding-bottom: 0; }
+  .gantt { margin-top: 36px; gap: 14px; padding-block: 18px; }
+  .gantt span { min-height: 44px; padding: 7px 28px 7px 14px; font-size: 13px; line-height: 1.2; border-radius: 18px; }
+  .gantt span::after { right: 11px; width: 9px; height: 9px; }
+  .years { grid-template-columns: 1fr; }
+  .years li { padding: 22px 0 6px; }
   .cap h3 { font-size: 24px; }
   .js .beat.up { top: 96px; }
   .js .beat.cap { top: 236px; }
@@ -469,13 +482,22 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     <li><h3>What should the AI show them?</h3><p>Evidence and doubt, presented so that clinicians can question a result instead of simply accepting it.</p></li>
     <li><h3>When is the team better than either one alone?</h3><p>Measuring whether clinician and AI together make better decisions, not just whether the model is accurate.</p></li>
   </ul>
-  <h2 class="mid plan-h">How I plan to answer it</h2>
-  <ol class="plan">
-    <li><h3>Find the rules</h3><p>Work out when an agent should let an alert go, ask the patient or call the clinician. I would start with irregular heart rhythm, which smartwatches already detect.</p></li>
-    <li><h3>Fit the person</h3><p>Two clinicians can read the same number differently. Study how an agent should present its evidence to the one who decides.</p></li>
-    <li><h3>Test it in a clinic</h3><p>Take it out of simulation and measure what changes for clinicians and patients in real care.</p></li>
-    <li><h3>Bring it to blood pressure</h3><p>Put everything together where change is slow, symptoms are rare and early detection matters most.</p></li>
+  <h2 class="mid plan-h" id="four-years">My four-year plan</h2>
+  <p class="sub">Theory first, then methods, then evidence with clinicians. Each bar is one project, and each ends in a paper.</p>
+  <ul class="gantt" aria-label="Five projects over four years">
+    <li class="" style="--a:1;--b:4"><span>Rules for one alert: let go, ask or call</span></li>
+    <li class="alt" style="--a:1;--b:5"><span>Models that know how unsure they are</span></li>
+    <li class="" style="--a:4;--b:7"><span>Fitting the evidence to each clinician</span></li>
+    <li class="" style="--a:5;--b:8"><span>Testing it in a real clinic</span></li>
+    <li class="goal" style="--a:6;--b:9"><span>The whole system on high blood pressure</span></li>
+  </ul>
+  <ol class="years">
+    <li><h3><small>Year 1</small> Foundations</h3><p>Learn the theory of decisions under limited attention, choose the setting together with clinicians, and write down the first model: one alert, three choices. I would start with irregular heart rhythm, which smartwatches already detect.</p></li>
+    <li><h3><small>Year 2</small> First papers</h3><p>Work out exactly when asking the patient is worth it. In parallel, train models on raw wearable signals that can say how unsure they are.</p></li>
+    <li><h3><small>Year 3</small> Into the clinic</h3><p>Two clinicians can read the same number differently, so study how an agent should present its evidence. Then run it with a partner clinic and measure what changes.</p></li>
+    <li><h3><small>Year 4</small> High blood pressure</h3><p>Bring everything together where change is slow, symptoms are rare and early detection matters most. Then write the thesis.</p></li>
   </ol>
+  <p class="plan-note">It is a plan, so it will change. The clinic study depends most on finding the right hospital partner early.</p>
   <p class="closing rise">A clinician agreeing with an AI is not proof the AI was right, and an accurate model is not proof it helps. Both need to be tested with the people who use it.</p>
 </section>
 
@@ -954,7 +976,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 
   if (!reduced) {
     var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); rio.unobserve(e.target); } }); });
-    document.querySelectorAll('.rise').forEach(function (n) { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('pre'); rio.observe(n); } });
+    document.querySelectorAll('.rise, .gantt').forEach(function (n) { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('pre'); rio.observe(n); } });
   }
 
   // Always open at the top on reload, even after a menu link added a #section to the address
