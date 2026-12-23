@@ -100,12 +100,10 @@ h1, h2, h3, h4 { text-wrap: balance; margin: 0; color: var(--ink); }
 
 /* Why */
 .why { padding-block: 130px; }
-.who { display: grid; grid-template-columns: 56fr 44fr; gap: 56px; margin: 60px 0 56px; }
-.who h3 { font-family: var(--serif); font-size: clamp(27px, 2.7vw, 38px); font-weight: 600; line-height: 1.1; }
-.who p { margin: 6px 0 22px; }
-.who svg { display: block; width: 100%; height: auto; fill: #cbbdb1; }
-.who .un h3 { color: var(--accent); }
-.who .un svg { fill: var(--accent); }
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 72px; margin: 64px 0 72px; }
+.who p { margin: 0; max-width: 25em; font-size: 20px; line-height: 1.5; color: var(--ink); }
+.who b { display: block; margin-bottom: 22px; font: 500 clamp(88px, 11vw, 164px)/.8 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -.03em; }
+.who .un b { color: var(--accent); }
 .why-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; }
 .why-copy p { margin: 0; font-size: 18px; max-width: 32em; }
 .why .ref { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
@@ -314,7 +312,7 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .hero-cta { margin-top: 20px; }
   .btn { padding-inline: 22px; }
   .who { grid-template-columns: 1fr; gap: 40px; margin: 40px 0; }
-  .who p { margin-bottom: 16px; }
+  .who p { font-size: 18px; }
   .contact-grid, .why-copy { grid-template-columns: 1fr; }
   .four, .between { padding-block: 80px; }
   .gantt { margin-top: 36px; gap: 14px; padding-block: 18px; }
@@ -407,15 +405,14 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 </section>
 
 <section class="why band" aria-labelledby="why-h">
-  <h2 class="headline" id="why-h">1.4 billion adults have high blood pressure. <em>Almost half don't know it.</em></h2>
-  <p class="sub">Picture them as 100 people. <b>All 100 have high blood pressure.</b> The only difference is who knows.</p>
+  <h2 class="headline" id="why-h">1 in 3 adults has high blood pressure. <em>Almost half of them don't know it.</em></h2>
   <div class="who">
-    <div><h3>56 know they have it</h3><p>56%, about 800 million people</p><svg data-n="56" aria-hidden="true"></svg></div>
-    <div class="un"><h3>44 have it and don't know</h3><p>44%, about 600 million people</p><svg data-n="44" aria-hidden="true"></svg></div>
+    <p><b>33%</b> of adults worldwide have high blood pressure. That is 1.4 billion people.</p>
+    <p class="un"><b>44%</b> of those 1.4 billion don't know they have it. That is 600 million people.</p>
   </div>
   <div class="why-copy">
     <p>High blood pressure usually has no symptoms, so most people don't notice it. A short visit to the clinic is only a snapshot and can miss it for years.</p>
-    <p><b>I want to reach the 44 earlier,</b> with AI agents that watch continuously and ask the patient for more evidence, instead of waiting for the next visit. Humans and AI should improve together, so that empathy and compassion stay at the heart of care, however capable AI becomes.</p>
+    <p><b>I want to reach these people earlier,</b> with AI agents that watch continuously and ask the patient for more evidence, instead of waiting for the next visit. Humans and AI should improve together, so that empathy and compassion stay at the heart of care, however capable AI becomes.</p>
   </div>
   <p class="ref">World Health Organization, 2025. Adults aged 30 to 79 worldwide, rounded.</p>
 </section>
@@ -796,23 +793,6 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
       el('circle', { cx: X(r[1]), cy: r[3], r: 7, fill: r[2] }, s);
       label(s, X(50) + 8, r[3] - 9, r[0], { style: 'font-size:13px;fill:#241f1d' });
     });
-  })();
-
-  /* ---------- 100 people with high blood pressure: 56 know, 44 don't ---------- */
-  (function () {
-    var groups = document.querySelectorAll('.who svg'), was;
-    function build() {
-      var small = innerWidth <= 760; if (small === was) return; was = small;
-      groups.forEach(function (g) {
-        var n = +g.dataset.n, cols = small ? 14 : n / 4, st = 44; g.textContent = '';
-        g.setAttribute('viewBox', '0 0 ' + cols * st + ' ' + Math.ceil(n / cols) * 56);
-        for (var i = 0; i < n; i++) {
-          var p = el('g', { transform: 'translate(' + ((i % cols) * st + 15) + ' ' + (Math.floor(i / cols) * 56 + 27) + ') scale(1.45)' }, g);
-          el('circle', { cx: 0, cy: -8, r: 5.6 }, p); el('path', { d: 'M-9.5 14v-4.5a9.5 9.5 0 0 1 19 0V14z' }, p);
-        }
-      });
-    }
-    build(); window.addEventListener('resize', build);
   })();
 
   /* ---------- Approach: the agent's certainty over 30 days, in three zones ---------- */
