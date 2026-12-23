@@ -100,7 +100,12 @@ h1, h2, h3, h4 { text-wrap: balance; margin: 0; color: var(--ink); }
 
 /* Why */
 .why { padding-block: 130px; }
-.why svg { display: block; width: 100%; height: auto; margin: 64px 0 40px; }
+.who { display: grid; grid-template-columns: 56fr 44fr; gap: 56px; margin: 60px 0 56px; }
+.who h3 { font-family: var(--serif); font-size: clamp(27px, 2.7vw, 38px); font-weight: 600; line-height: 1.1; }
+.who p { margin: 6px 0 22px; }
+.who svg { display: block; width: 100%; height: auto; fill: #cbbdb1; }
+.who .un h3 { color: var(--accent); }
+.who .un svg { fill: var(--accent); }
 .why-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; }
 .why-copy p { margin: 0; font-size: 18px; max-width: 32em; }
 .why .ref { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
@@ -313,6 +318,8 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .lead { margin-top: 14px; line-height: 1.5; }
   .hero-cta { margin-top: 20px; }
   .btn { padding-inline: 22px; }
+  .who { grid-template-columns: 1fr; gap: 40px; margin: 40px 0; }
+  .who p { margin-bottom: 16px; }
   .contact-grid, .why-copy { grid-template-columns: 1fr; }
   .four, .between { padding-block: 80px; }
   .gantt { margin-top: 36px; gap: 14px; padding-block: 18px; }
@@ -406,13 +413,17 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 </section>
 
 <section class="why band" aria-labelledby="why-h">
-  <h2 class="headline" id="why-h">600 million people have high blood pressure <em>and don't know it.</em></h2>
-  <svg id="who" role="img" aria-label="100 dots for all adults with high blood pressure, 44 of them open: they do not know"></svg>
-  <div class="why-copy">
-    <p>That is 44 of every 100 adults who have it. High blood pressure usually has no symptoms, so a snapshot in the clinic can miss it for years.</p>
-    <p><b>I want to find it earlier,</b> with AI agents that watch continuously and ask the patient for more evidence, instead of waiting for the next visit. Humans and AI should improve together, so that empathy and compassion stay at the heart of care, however capable AI becomes.</p>
+  <h2 class="headline" id="why-h">1.4 billion adults have high blood pressure. <em>Almost half don't know it.</em></h2>
+  <p class="sub">Picture them as 100 people. <b>All 100 have high blood pressure.</b> The only difference is who knows.</p>
+  <div class="who">
+    <div><h3>56 know they have it</h3><p>56%, about 800 million people</p><svg data-n="56" aria-hidden="true"></svg></div>
+    <div class="un"><h3>44 have it and don't know</h3><p>44%, about 600 million people</p><svg data-n="44" aria-hidden="true"></svg></div>
   </div>
-  <p class="ref">World Health Organization, 2025. Adults aged 30 to 79.</p>
+  <div class="why-copy">
+    <p>High blood pressure usually has no symptoms, so most people don't notice it. A short visit to the clinic is only a snapshot and can miss it for years.</p>
+    <p><b>I want to reach the 44 earlier,</b> with AI agents that watch continuously and ask the patient for more evidence, instead of waiting for the next visit. Humans and AI should improve together, so that empathy and compassion stay at the heart of care, however capable AI becomes.</p>
+  </div>
+  <p class="ref">World Health Organization, 2025. Adults aged 30 to 79 worldwide, rounded.</p>
 </section>
 
 <section class="stats band" aria-labelledby="stats-h">
@@ -783,16 +794,19 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
     });
   })();
 
-  /* ---------- 100 adults with high blood pressure, 44 unaware ---------- */
+  /* ---------- 100 people with high blood pressure: 56 know, 44 don't ---------- */
   (function () {
-    var g = $('who'), was;
+    var groups = document.querySelectorAll('.who svg'), was;
     function build() {
-      var small = innerWidth <= 760; if (small === was) return; was = small; g.textContent = '';
-      var cols = small ? 10 : 25, n = 100, st = small ? 34 : 49;
-      g.setAttribute('viewBox', '0 0 ' + ((cols - 1) * st + 28) + ' ' + (n / cols * st + 26));
-      for (var i = 0; i < n; i++) { var c = Math.floor(i / (n / cols)), r = i % (n / cols), un = i >= 56; el('circle', { cx: 14 + c * st, cy: 14 + r * st, r: small ? 9 : 12, fill: un ? 'none' : '#d8cdc3', stroke: un ? '#83343d' : '#d8cdc3', 'stroke-width': 2.5 }, g); }
-      var y = n / cols * st + 18, f = { style: 'font-size:' + (small ? 14 : 16) + 'px;fill:#241f1d' };
-      label(g, 2, y, '56 know', f); label(g, 14 + Math.floor(56 / (n / cols)) * st - 12, y, small ? '44 don\u2019t' : '44 don\u2019t know', { style: f.style.replace('#241f1d', '#83343d') + ';font-weight:700' });
+      var small = innerWidth <= 760; if (small === was) return; was = small;
+      groups.forEach(function (g) {
+        var n = +g.dataset.n, cols = small ? 14 : n / 4, st = 44; g.textContent = '';
+        g.setAttribute('viewBox', '0 0 ' + cols * st + ' ' + Math.ceil(n / cols) * 56);
+        for (var i = 0; i < n; i++) {
+          var p = el('g', { transform: 'translate(' + ((i % cols) * st + 15) + ' ' + (Math.floor(i / cols) * 56 + 27) + ') scale(1.45)' }, g);
+          el('circle', { cx: 0, cy: -8, r: 5.6 }, p); el('path', { d: 'M-9.5 14v-4.5a9.5 9.5 0 0 1 19 0V14z' }, p);
+        }
+      });
     }
     build(); window.addEventListener('resize', build);
   })();
