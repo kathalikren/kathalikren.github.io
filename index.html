@@ -99,11 +99,17 @@ h1, h2, h3, h4 { text-wrap: balance; margin: 0; color: var(--ink); }
 .cap p { margin: 6px 0 0; max-width: 34em; }
 
 /* Why */
-.why { padding-block: 130px; }
-.who { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 72px; margin: 64px 0 72px; }
-.who p { margin: 0; max-width: 25em; font-size: 20px; line-height: 1.5; color: var(--ink); }
-.who b { display: block; margin-bottom: 22px; font: 500 clamp(88px, 11vw, 164px)/.8 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -.03em; }
-.who .un b { color: var(--accent); }
+.why { padding-block: 40px 130px; }
+.world-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 72px; align-items: center; }
+.world-stage svg { display: block; width: 100%; height: min(76vh, 680px); overflow: visible; }
+.say b { display: block; font: 500 clamp(110px, 15vw, 230px)/.8 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -.04em; color: var(--ink); }
+.say + .say b { color: var(--accent); }
+.say p { margin: 34px 0 0; max-width: 15em; font-family: var(--serif); font-size: clamp(27px, 2.9vw, 42px); line-height: 1.15; color: var(--ink); }
+.js .world { height: calc(100vh + 2.9 * var(--u)); }
+.js .world-stage { position: sticky; top: 0; height: 100vh; padding-top: 76px; padding-bottom: 20px; }
+@supports (height: 1svh) { .js .world { height: calc(100svh + 2.9 * var(--u)); } .js .world-stage { height: 100svh; } }
+.js .says { display: grid; }
+.js .say { grid-area: 1 / 1; }
 .why-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; }
 .why-copy p { margin: 0; font-size: 18px; max-width: 32em; }
 .why .ref { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
@@ -312,8 +318,6 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .lead { margin-top: 14px; line-height: 1.5; }
   .hero-cta { margin-top: 20px; }
   .btn { padding-inline: 22px; }
-  .who { grid-template-columns: 1fr; gap: 40px; margin: 40px 0; }
-  .who p { font-size: 18px; }
   .contact-grid, .why-copy { grid-template-columns: 1fr; }
   .four, .between { padding-block: 80px; }
   .gantt { margin-top: 36px; gap: 14px; padding-block: 18px; }
@@ -325,12 +329,18 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   .js .beat.up { top: 96px; }
   .js .beat.cap { top: 236px; }
   .cap p { line-height: 1.55; font-size: 15px; }
-  .why, .stats, .scene, .try, .qs, .abilities, .work, .people { padding-block: 88px; }
+  .stats, .scene, .try, .qs, .abilities, .work, .people { padding-block: 88px; }
   .scene { padding-bottom: 0; }
   .wellbeing { padding-bottom: 88px; }
   .stat-grid, .ab-grid, .pub-grid, .people-grid { grid-template-columns: 1fr; gap: 56px; }
   .pub-grid { padding-block: 80px; }
   .q-list li { grid-template-columns: 1fr; }
+  .why { padding-block: 24px 88px; }
+  .world-stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 20px; }
+  .js .world-stage { padding-top: 88px; }
+  .world-stage svg { height: 100%; }
+  .say b { font-size: 88px; }
+  .say p { margin-top: 16px; font-size: 24px; max-width: 14em; }
   .switch { display: grid; margin-top: 30px; }
   .switch button { padding: 8px 12px; font-size: 15px; }
   .try .verdict { font-size: 17px; min-height: 84px; margin-top: 20px; }
@@ -404,17 +414,25 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
   </div>
 </section>
 
-<section class="why band" aria-labelledby="why-h">
-  <h2 class="headline" id="why-h">1 in 3 adults has high blood pressure. <em>Almost half of them don't know it.</em></h2>
-  <div class="who">
-    <p><b>33%</b> of adults worldwide have high blood pressure. That is 1.4 billion people.</p>
-    <p class="un"><b>44%</b> of those 1.4 billion don't know they have it. That is 600 million people.</p>
+<section class="why" aria-labelledby="why-h">
+  <h2 class="sr" id="why-h">1 in 3 adults has high blood pressure. Almost half of them don't know it.</h2>
+  <div class="world">
+    <div class="world-stage band">
+      <div class="says">
+        <div class="say"><b>100</b><p>Picture all adults in the world as 100 people.</p></div>
+        <div class="say"><b>33%</b><p>of them have high blood pressure. That is 1.4 billion people.</p></div>
+        <div class="say un"><b>44%</b><p>of those 33 don't know they have it. That is 600 million people.</p></div>
+      </div>
+      <svg id="world" viewBox="0 0 440 540" aria-hidden="true"></svg>
+    </div>
   </div>
+  <div class="band">
   <div class="why-copy">
     <p>High blood pressure usually has no symptoms, so most people don't notice it. A short visit to the clinic is only a snapshot and can miss it for years.</p>
     <p><b>I want to reach these people earlier,</b> with AI agents that watch continuously and ask the patient for more evidence, instead of waiting for the next visit. Humans and AI should improve together, so that empathy and compassion stay at the heart of care, however capable AI becomes.</p>
   </div>
   <p class="ref">World Health Organization, 2025. Adults aged 30 to 79 worldwide, rounded.</p>
+  </div>
 </section>
 
 <section class="stats band" aria-labelledby="stats-h">
@@ -782,6 +800,41 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
       el('line', { x1: X(50), x2: X(r[1]), y1: r[3], y2: r[3], stroke: r[2], 'stroke-width': 2 }, s);
       el('circle', { cx: X(r[1]), cy: r[3], r: 7, fill: r[2] }, s);
       label(s, X(50) + 8, r[3] - 9, r[0], { style: 'font-size:13px;fill:#241f1d' });
+    });
+  })();
+
+  /* ---------- 100 adults: 33 have high blood pressure, 15 of those don't know ---------- */
+  (function () {
+    var world = document.querySelector('.world'), stage = world.querySelector('.world-stage'), svg = $('world'), says = [].slice.call(world.querySelectorAll('.say'));
+    var r = rng(4711), order = [], P = [], last = '', i, t;
+    for (i = 0; i < 100; i++) order.push(i);
+    for (i = 99; i > 0; i--) { var k = Math.floor(r() * (i + 1)); t = order[i]; order[i] = order[k]; order[k] = t; }
+    var HAVE = 33, KNOW = 18; // 44% of 33 is 14.5, drawn as 15
+    var know = label(svg, 2, 118, '18 know it', { style: 'font-size:19px;fill:#5b5756' }), dont = label(svg, 2, 318, '15 don\u2019t know it', { style: 'font-size:19px;font-weight:700;fill:#83343d' });
+    order.forEach(function (slot, n) {
+      var c = { n: n, x: slot % 10 * 44 + 22, y: Math.floor(slot / 10) * 54 + 27 };
+      if (n < KNOW) { c.X = n % 9 * 48 + 22; c.Y = 164 + Math.floor(n / 9) * 60; }
+      else if (n < HAVE) { c.X = (n - KNOW) % 8 * 54 + 25; c.Y = 368 + Math.floor((n - KNOW) / 8) * 68; }
+      c.g = el('g', {}, svg); el('circle', { cx: 0, cy: -8, r: 5.6 }, c.g); el('path', { d: 'M-9.5 14v-4.5a9.5 9.5 0 0 1 19 0V14z' }, c.g); P.push(c);
+    });
+    var rgb = function (a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(mix(v, b[i], t)); }).join(',') + ')'; }, SAND = [207, 194, 183], WINE = [131, 52, 61], ROSE = [217, 176, 171];
+    function pop(t) { return t <= 0 ? 0 : t >= 1 ? 1 : 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2); } // small overshoot
+    whileVisible(world, function () {
+      var H = stage.offsetHeight, top = world.getBoundingClientRect().top, enter = clamp(1 - top / (H * 0.75), 0, 1), q = clamp(-top / (world.offsetHeight - H), 0, 1) * 3;
+      var key = enter.toFixed(3) + '_' + q.toFixed(3); if (key === last) return; last = key;
+      [1 - ss(0.45, 0.6, q), ss(0.6, 0.75, q) * (1 - ss(1.6, 1.75, q)), ss(1.75, 1.9, q)].forEach(function (o, i) {
+        says[i].style.opacity = o; says[i].style.visibility = o < 0.01 ? 'hidden' : 'visible'; says[i].style.transform = reduced ? '' : 'translateY(' + ((1 - o) * 22).toFixed(1) + 'px)';
+      });
+      var gather = ss(1.7, 2.3, q); know.style.opacity = dont.style.opacity = ss(2.15, 2.4, q);
+      P.forEach(function (c) {
+        var on = pop(clamp(enter * 1.5 - (c.x + c.y) / 1960, 0, 0.5) * 2), have = c.n < HAVE, lit = have ? ss(0, 1, (q - 0.62 - c.n / HAVE * 0.55) / 0.16) : 0;
+        var bump = have ? Math.sin(Math.PI * clamp((q - 0.62 - c.n / HAVE * 0.55) / 0.22, 0, 1)) * 0.45 : 0, un = have && c.n >= KNOW;
+        var x = have ? mix(c.x, c.X, gather) : c.x, y = have ? mix(c.y, c.Y, gather) : c.y;
+        var s = 1.42 * on * (1 + bump) * (un ? mix(1, 1.22, gather) : 1);
+        c.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + Math.max(0.001, s).toFixed(3) + ')');
+        c.g.style.fill = have ? (un ? rgb(SAND, WINE, lit) : gather > 0 ? rgb(WINE, ROSE, gather) : rgb(SAND, WINE, lit)) : '#cfc2b7';
+        c.g.style.opacity = have ? 1 : (1 - ss(1.65, 2.05, q)) * mix(1, 0.6, ss(0.62, 1.2, q));
+      });
     });
   })();
 
